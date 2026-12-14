@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The playable character: how it is built, what it can do, how it looks, and how a second player joins in.">
+    <title>Re-Goot Engine - Players | M4rioLS Wiki</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/re-goot-engine/players.html" aria-current="page">Players</a></li><li><a href="../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Wiki</a></li><li><a href="index.html">Re-Goot Engine</a></li><li aria-current="page">Players</li></ol><h1>Players</h1><p class="lead">The playable character: how it is built, what it can do, how it looks, and how a second player joins in.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#the-player">The player</a><a class="chip" href="#states-stances">States & stances</a><a class="chip" href="#look-animation">Look & animation</a><a class="chip" href="#controls">Controls</a><a class="chip" href="#co-op-partner">Co-op partner</a></nav><section id="the-player"><h2>The player</h2><div class="prose"><div class="entries"><article class="entry" id="player-1-host"><div class="ph square" role="img" aria-label="Placeholder image: Player 1 (host)"><span>Player 1 (host)</span></div><div><div class="entry-head"><h3>Player 1 (host)</h3><span class="chip">Player</span></div><p>The main character, ported from the original's <code>obj_Player</code>: about 14,500 lines of GML. Starts with the intro fanfare and grows through the 29 pickups.</p><p class="src">Source: <code>scripts/player/player.gd</code></p></div></article><article class="entry" id="player-2-partner"><div class="ph square" role="img" aria-label="Placeholder image: Player 2 (partner)"><span>Player 2 (partner)</span></div><div><div class="entry-head"><h3>Player 2 (partner)</h3><span class="chip">Co-op</span></div><p>The co-op partner: a full second player with the same moves and items. It runs on the host; the partner's machine predicts it so it reacts at once.</p><p class="src">Source: <code>scripts/net/net_predictor.gd</code></p></div></article></div></div></section><section id="states-stances"><h2>States & stances</h2><div class="prose"><p>The player is one state machine. Each state has its own collision mask and animation set.</p><div class="table-wrap"><table><thead><tr><th>Group</th><th>States</th></tr></thead><tbody><tr><td>Ground</td><td>Stand, Walk, Run, Sprint, Brake, Crouch, Slide, Push, MoonPrep</td></tr><tr><td>Air</td><td>Jump, Somersault, Grip (ledge), Dodge, Spark (Shine Spark)</td></tr><tr><td>Ball</td><td>Morph, Crystal Flash</td></tr><tr><td>Tools</td><td>Grapple, Grav Grapple</td></tr><tr><td>Other</td><td>Elevator, Recharge, Hurt, Damage Boost, Death</td></tr></tbody></table></div></div></section><section id="look-animation"><h2>Look & animation</h2><div class="prose"><p>The sprite is composed each frame from parts: legs, torso, missile arm and the grip overlay, through a <code>PlayerSkin</code>. Palettes swap for suits and flash for damage, charge, speed, screw attack and heat. After-images, the morph ball trail and the gravity-suit glow are drawn on top.</p><figure class="shot"><div class="ph " role="img" aria-label="Placeholder image: Player sprite sheet: suits and palettes"><span>Player sprite sheet: suits and palettes</span></div><figcaption>Power, Varia and Gravity suit palettes.</figcaption></figure></div></section><section id="controls"><h2>Controls</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Action</th><th>Default key</th></tr></thead><tbody><tr><td>Move</td><td>Arrow keys</td></tr><tr><td>Jump</td><td>Space</td></tr><tr><td>Fire</td><td>D</td></tr><tr><td>Sprint</td><td>F</td></tr><tr><td>Morph</td><td>V</td></tr><tr><td>Dodge</td><td>Left Shift</td></tr><tr><td>Aim up / down (both = aim lock)</td><td>A / S</td></tr><tr><td>Reverse aim / moonwalk</td><td>G</td></tr></tbody></table></div><p>Every binding can be changed in the in-game settings.</p></div></section><section id="co-op-partner"><h2>Co-op partner</h2><div class="prose"><ul><li>Joins through the MULTIPLAYER screen and picks a save profile (1&ndash;5) to bring.</li><li>Shown to the other player once their own screen shows the room.</li><li>Has its own aim style, press types and sprint switch, and can turn its own items on and off from the pause menu.</li><li>When dead it lies still and unseen, and its view follows the partner into the next room.</li><li>With PvP on, it can be frozen, shattered and hurt by the other player.</li></ul></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="mechanics.html"><small>&larr; Previous</small>Game Mechanics</a><a class="next" href="enemies.html"><small>Next &rarr;</small>Enemies</a></nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

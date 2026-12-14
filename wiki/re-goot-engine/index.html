@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A hand-ported Godot 4.7 version of Re-Boot Engine, a GameMaker Studio 2 engine for a 2D exploration action-platformer. The goal is behaviour identical">
+    <title>Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../wiki/re-goot-engine/index.html" aria-current="page">Overview</a></li><li><a href="../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Wiki</a></li><li aria-current="page">Re-Goot Engine</li></ol><div class="overview-head"><div><h1>Re-Goot Engine</h1><p class="lead">A hand-ported Godot 4.7 version of Re-Boot Engine, a GameMaker Studio 2 engine for a 2D exploration action-platformer. The goal is behaviour identical to the original, then more on top: online co-op, enemies and bosses from Super Metroid and Metroid Fusion, and an SA-X that hunts you through the rooms.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#summary">Summary</a><a class="chip" href="#description">Description</a><a class="chip" href="#pages">Wiki pages</a><a class="chip" href="#running-it">Running it</a></nav></div><aside class="infobox" aria-label="Quick facts"><div class="ph " role="img" aria-label="Placeholder image: Re-Goot Engine key art"><span>Re-Goot Engine key art</span></div><dl><dt>Engine</dt><dd>Godot 4.7 (GDScript)</dd><dt>Port of</dt><dd>Re-Boot Engine (GameMaker Studio 2, MIT)</dd><dt>Genre</dt><dd>2D exploration action-platformer</dd><dt>Resolution</dt><dd>426&times;240 (or 320 wide), integer scaled</dd><dt>Tick</dt><dd>60 Hz, frame-exact</dd><dt>Players</dt><dd>1&ndash;2, online co-op</dd><dt>Network</dt><dd>ENet (port 27580) or Steam</dd><dt>Tests</dt><dd>GUT, unit + integration</dd></dl></aside></div><section id="summary"><h2>Summary</h2><div class="prose"><p>Re-Goot Engine ports Re-Boot Engine's code by hand, line for line where it matters, and imports the original art, audio and rooms with its own importer. The player, weapons, world objects, camera, enemies, both bosses, UI, save files, audio and display passes are all done (roadmap phases 0&ndash;12). On top of that it adds two-player online co-op, a set of Super Metroid and Metroid Fusion enemies, and the SA-X.</p><figure class="shot"><div class="ph " role="img" aria-label="Placeholder image: Gameplay screenshot: the player in a Brinstar room"><span>Gameplay screenshot: the player in a Brinstar room</span></div><figcaption>Gameplay in the imported starting room <code>rm_debugRedBrin_Start</code>.</figcaption></figure></div></section><section id="description"><h2>Description</h2><div class="prose"><p><strong>Faithful first.</strong> Movement runs at a fixed 60 Hz with pixel-precise collision and the same state machine as the GameMaker original. Where GameMaker needed an extension, the port uses the Godot built-in that does the same job, as long as behaviour doesn't change.</p><p><strong>Everything is visible in the editor.</strong> Every room is imported as a Godot scene with tile layers, backgrounds and <code>@tool</code> gizmos: doors labelled with where they lead, camera regions, elevators, items and enemies.</p><p><strong>Built for two.</strong> The host runs the one real game. A partner joins over direct IP or a Steam lobby, sends inputs, predicts its own player and draws the rest from the host's snapshots. PvP is an optional host rule.</p><p><strong>Kept in sync with upstream.</strong> Upstream commits after the original port (new grapple point types, UI internals, grapple tweaks) are diffed and brought in.</p></div></section><section id="pages"><h2>Wiki pages</h2><div class="prose"><div class="grid"><a class="card tile" href="mechanics.html"><h3>Game Mechanics</h3><p>Movement tech, 29 power-ups, world objects, visors and hazards.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="players.html"><h3>Players</h3><p>The player as a chain of classes, its states, suits, and the co-op partner.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="enemies.html"><h3>Enemies</h3><p>Crawlers, flyers, pirates, mini-bosses, Kraid, the Super Metroid and Fusion sets, and the SA-X.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="projectiles.html"><h3>Projectiles</h3><p>Everything that flies: the player's shots and the enemies'.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="features.html"><h3>Features</h3><p>Co-op, menus, saves, settings and the developer tools.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="design.html"><h3>Design Choices</h3><p>Faithful-to-the-frame porting, Godot built-ins, the netcode and the SA-X brain.</p><span class="card-arrow">Open &rarr;</span></a></div></div></section><section id="running-it"><h2>Running it</h2><div class="prose"><ul><li>Open the folder in Godot 4.7, or run <code>godot --path .</code>. The main scene shows the main menu.</li><li>Default keys: arrows move, Space jump, D fire, F sprint, V morph, Left Shift dodge, A / S aim (both = aim lock), G reverse aim / moonwalk.</li><li>F12 takes a screenshot, F3 shows the performance overlay, F1 cycles debug mode.</li><li>Co-op from the main menu's MULTIPLAYER screen, or <code>--host</code>, <code>--join ADDR</code>, <code>--steam-host</code>, <code>--steam-join LOBBY_ID</code>.</li></ul></div></section><nav class="pager" aria-label="Pages"><a class="next" href="mechanics.html"><small>Next &rarr;</small>Game Mechanics</a></nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

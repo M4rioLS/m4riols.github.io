@@ -1,0 +1,496 @@
+/* ==========================================================================
+   Wiki: layout, sidebar, infobox, entry cards, image placeholders.
+   Depends on the tokens and base styles in main.css.
+   ========================================================================== */
+
+.wiki {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 48px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 90px;
+}
+
+/* Sidebar ---------------------------------------------------------------- */
+
+.wiki-side {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  font-size: 0.92rem;
+}
+
+.wiki-side summary {
+  display: none;
+}
+
+.side-group + .side-group {
+  margin-top: 22px;
+}
+
+.side-title {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0 10px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.wiki-side ul {
+  list-style: none;
+}
+
+.wiki-side a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--text-2);
+  border-left: 2px solid transparent;
+}
+
+.wiki-side a:hover {
+  color: var(--text-1);
+  background: var(--glass);
+}
+
+.wiki-side a[aria-current="page"] {
+  color: var(--text-1);
+  background: rgba(124, 140, 255, 0.12);
+  border-left-color: var(--accent-1);
+  border-radius: 0 8px 8px 0;
+}
+
+.wiki-side ul ul a {
+  padding-left: 24px;
+  font-size: 0.88rem;
+}
+
+/* Content ---------------------------------------------------------------- */
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  color: var(--text-3);
+  list-style: none;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: var(--text-3);
+}
+
+.crumbs a {
+  color: var(--text-2);
+}
+
+.wiki-main h1 {
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin-top: 12px;
+  max-width: 70ch;
+  font-size: 1.08rem;
+  color: var(--text-1);
+  opacity: 0.85;
+}
+
+.wiki-main section {
+  margin-top: 44px;
+}
+
+.wiki-main h2 {
+  font-size: 1.4rem;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wiki-main h3 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  max-width: 72ch;
+}
+
+.prose p + p,
+.prose p + ul,
+.prose ul + p {
+  margin-top: 12px;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 20px;
+}
+
+.prose li + li {
+  margin-top: 6px;
+}
+
+.prose strong {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.wiki-main code {
+  font-size: 0.86em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--glass-strong);
+  color: var(--text-1);
+}
+
+/* On-this-page jump links */
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.jump a {
+  color: var(--text-2);
+}
+
+.jump a:hover {
+  color: var(--text-1);
+}
+
+/* Overview header: text + infobox ---------------------------------------- */
+
+.overview-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 36px;
+  align-items: start;
+}
+
+.infobox {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.88rem;
+}
+
+.infobox .ph {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.infobox dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 14px;
+  padding: 16px 18px 18px;
+}
+
+.infobox dt {
+  color: var(--text-3);
+}
+
+.infobox dd {
+  color: var(--text-1);
+}
+
+/* Image placeholders ------------------------------------------------------ */
+
+.ph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  padding: 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 10px, transparent 10px 20px),
+    linear-gradient(135deg, rgba(124, 140, 255, 0.1), rgba(176, 110, 245, 0.08));
+  color: var(--text-3);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.ph::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 24px;
+  margin: -24px 0 0 -15px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+.ph span {
+  margin-top: 40px;
+}
+
+.ph.square {
+  aspect-ratio: 1 / 1;
+}
+
+figure.shot {
+  margin: 20px 0;
+  max-width: 720px;
+}
+
+figure.shot figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+/* Project and page cards ------------------------------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.grid.wide {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  color: inherit;
+}
+
+.tile p {
+  font-size: 0.92rem;
+}
+
+.tile h3 a {
+  color: var(--text-1);
+}
+
+.tile h3 a:hover {
+  color: var(--accent-1);
+}
+
+.tile-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.tile-links a::before {
+  content: "\2192\00a0";
+  color: var(--text-3);
+}
+
+.tile .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+/* Entries (enemies, characters, mechanics) -------------------------------- */
+
+.entries {
+  display: grid;
+  gap: 14px;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding: 16px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.entry .ph {
+  aspect-ratio: 1 / 1;
+  font-size: 0.7rem;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 4px;
+}
+
+.entry-head h3 {
+  margin: 0;
+}
+
+.entry p {
+  font-size: 0.94rem;
+}
+
+.entry .src {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--text-3);
+}
+
+/* Tables ------------------------------------------------------------------ */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--text-1);
+  background: var(--glass);
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Callout ----------------------------------------------------------------- */
+
+.callout {
+  margin-top: 16px;
+  padding: 14px 18px;
+  max-width: 72ch;
+  border-left: 3px solid var(--accent-1);
+  border-radius: 0 10px 10px 0;
+  background: rgba(124, 140, 255, 0.08);
+  font-size: 0.93rem;
+}
+
+/* Prev / next ------------------------------------------------------------- */
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 64px;
+}
+
+.pager a {
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-1);
+}
+
+.pager a:hover {
+  border-color: rgba(124, 140, 255, 0.45);
+  background: var(--glass);
+}
+
+.pager small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.pager .next {
+  grid-column: 2;
+  text-align: right;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+  .wiki {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 24px;
+  }
+
+  .wiki-side {
+    position: static;
+    max-height: none;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--glass);
+  }
+
+  .wiki-side summary {
+    display: block;
+    padding: 8px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+
+  .wiki-side nav {
+    padding-bottom: 10px;
+  }
+
+  .overview-head {
+    grid-template-columns: 1fr;
+  }
+
+  .infobox {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .wiki {
+    padding: 20px 16px 70px;
+  }
+
+  .entry {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager .next {
+    grid-column: 1;
+  }
+}

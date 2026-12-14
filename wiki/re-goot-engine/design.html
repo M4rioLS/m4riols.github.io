@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The decisions behind the port: how it stays faithful, what Godot does instead of GameMaker, and how co-op and the SA-X are built.">
+    <title>Re-Goot Engine - Design Choices | M4rioLS Wiki</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../wiki/re-goot-engine/design.html" aria-current="page">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Wiki</a></li><li><a href="index.html">Re-Goot Engine</a></li><li aria-current="page">Design Choices</li></ol><h1>Design Choices</h1><p class="lead">The decisions behind the port: how it stays faithful, what Godot does instead of GameMaker, and how co-op and the SA-X are built.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour-first">Behaviour first</a><a class="chip" href="#rooms-in-the-editor">Rooms in the editor</a><a class="chip" href="#netcode">Netcode</a><a class="chip" href="#the-sa-x-brain">The SA-X brain</a><a class="chip" href="#testing-performance">Testing & performance</a></nav><section id="behaviour-first"><h2>Behaviour first</h2><div class="prose"><ul><li><strong>Faithful to the frame.</strong> 60 Hz fixed tick, pixel-precise collision, the same state machine. Code is ported by hand; assets are imported.</li><li><strong>Godot built-ins where behaviour doesn't change.</strong> GameMaker extensions are replaced: Godot's input map in place of the Input library, Godot UI in place of the Bento UI library, Godot audio buses.</li><li><strong>Custom collision.</strong> A <code>CollisionWorld</code> of solids, slopes, platforms and moving solids reproduces GameMaker's collision checks instead of using Godot physics.</li><li><strong>One class per concern for the player.</strong> The 14.5k-line player object is a chain of classes: <code>PlayerCore</code> &rarr; movement &rarr; collision &rarr; weapons &rarr; &hellip; &rarr; <code>Player</code>.</li><li><strong>One object, many kinds.</strong> The 30 beam objects become flags on one beam, every block type is one <code>Breakable</code> with a kind, every item one <code>ItemPickup</code>.</li><li><strong>Particles stay custom.</strong> GameMaker's particle update is ported as it is, since <code>CPUParticles2D</code> would change how it looks.</li></ul></div></section><section id="rooms-in-the-editor"><h2>Rooms in the editor</h2><div class="prose"><p>Rooms are imported from the original project into Godot scenes, with tile layers, parallax backgrounds and every object as a <code>@tool</code> scene that shows its sprite or area. Doors show where they lead (red when nowhere), elevators show their ids, rooms outline their size.</p><figure class="shot"><div class="ph " role="img" aria-label="Placeholder image: Godot editor with an imported room and gizmos"><span>Godot editor with an imported room and gizmos</span></div><figcaption>An imported room in Godot's 2D view.</figcaption></figure></div></section><section id="netcode"><h2>Netcode</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Choice</th><th>Why</th></tr></thead><tbody><tr><td>Host-authoritative</td><td>The host runs the one real game; clients send inputs, one frame per tick.</td></tr><tr><td>Raw packets, not RPCs</td><td>Every payload is bytes, so host and client don't need matching scene trees, and a client accepts packets only from the host.</td></tr><tr><td>Keyframes and deltas</td><td>A whole room on entry, then only what changed; each packet carries a hash, and a mismatch asks for a fresh keyframe.</td></tr><tr><td>Client prediction</td><td>The client replays the inputs the host hasn't confirmed through the same player step, and only replays from the host's state on a miss.</td></tr><tr><td>Interpolation for drawing only</td><td>Entities are drawn between packets, but positions stay exactly the host's, so collision and prediction agree.</td></tr><tr><td>Two sessions in one process</td><td>The session is a plain node, so tests run a host and a client headless over 127.0.0.1.</td></tr><tr><td>One transport interface</td><td>Offline, ENet and Steam transports behind one API.</td></tr></tbody></table></div></div></section><section id="the-sa-x-brain"><h2>The SA-X brain</h2><div class="prose"><ul><li><strong>A puppet player.</strong> The SA-X <em>is</em> a Player with local input off. Its brain writes the held buttons each frame, the way a network peer or a replay would, so it gets the player's art, physics and weapons for free.</li><li><strong>An enemy by tags.</strong> It leaves the players group, so doors, items, the camera and the HUD ignore it; its shots take its side.</li><li><strong>Pathfinding without hint blocks.</strong> Its moves are jumps and falls recorded from the real physics, joined into a per-room map, rebuilt only when walls change.</li><li><strong>Deterministic budget.</strong> Map building is limited by arc steps per tick, never by time, so every machine computes the same thing.</li></ul></div></section><section id="testing-performance"><h2>Testing & performance</h2><div class="prose"><p>GUT suites cover subsystems (unit) and scenes driven through real physics ticks (integration). A performance pass measured every tick: the SA-X map was being rebuilt every tick in rooms with a moving platform, and each SA-X built its own copy. Both are fixed: one map per room and kit, shared by all SA-Xs.</p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="features.html"><small>&larr; Previous</small>Features</a></nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

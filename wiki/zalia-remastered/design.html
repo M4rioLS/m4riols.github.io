@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The rules the port is built on, why the game logic is kept away from Godot's scene tree, and how co-op was added without touching single-player.">
+    <title>ZALiA Remastered - Design Choices | M4rioLS Wiki</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../wiki/zalia-remastered/design.html" aria-current="page">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Wiki</a></li><li><a href="index.html">ZALiA Remastered</a></li><li aria-current="page">Design Choices</li></ol><h1>Design Choices</h1><p class="lead">The rules the port is built on, why the game logic is kept away from Godot's scene tree, and how co-op was added without touching single-player.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#port-rules">Port rules</a><a class="chip" href="#architecture">Architecture</a><a class="chip" href="#why-entities-are-not-nodes">Why entities are not nodes</a><a class="chip" href="#determinism">Determinism</a><a class="chip" href="#co-op-architecture">Co-op architecture</a></nav><section id="port-rules"><h2>Port rules</h2><div class="prose"><ul><li><strong>Code may be refactored; behaviour may not change.</strong> The GameMaker project is the source of truth and each ported behaviour cites its file and line.</li><li><strong>Port the bugs.</strong> Known original bugs (an invisible-wizard issue, a camera-distance overflow, quirks in some enemies) are kept, not fixed.</li><li><strong>One deliberate change.</strong> The room-transition timer used the wall clock; it is pinned to whole frames. It only differs under frame drops.</li><li><strong>Tools do the bulk work.</strong> Re-runnable Python extractors and transpilers turn the original's data and scripts into GDScript.</li></ul></div></section><section id="architecture"><h2>Architecture</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Layer</th><th>Role</th></tr></thead><tbody><tr><td><code>sim/</code></td><td>Pure game logic: no nodes, no input, no clock, no randomness from outside. Tested headless.</td></tr><tr><td><code>view/</code></td><td>Presentation only, read-only against the simulation. Turns a room into a draw list.</td></tr><tr><td><code>data/</code></td><td>Loaders for room and overworld data.</td></tr><tr><td><code>net/</code></td><td>Transport and replication. The only place a network peer appears.</td></tr><tr><td><code>tools/</code></td><td>Extractors, transpilers and measurement scripts.</td></tr></tbody></table></div><p>Automated tests check that these boundaries hold, and that every field of the original's global state has been sorted into a bucket: static game data, shared world progress, per-room state, per-player state or client-only view.</p></div></section><section id="why-entities-are-not-nodes"><h2>Why entities are not nodes</h2><div class="prose"><p>The original has exactly one ordered tick at 60 fps, walking fixed slot lists in an interleaved order that mirrors the NES ROM. Godot's scene tree would decide update order on its own, so entities are plain objects and the simulation steps them itself.</p></div></section><section id="determinism"><h2>Determinism</h2><div class="prose"><ul><li>The whole state, including the save file, is hashed each tick and compared against recorded goldens.</li><li>Ratchets in the tests only move one way: unresolved scripts may only fall, fully ported types may only rise.</li></ul></div></section><section id="co-op-architecture"><h2>Co-op architecture</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Choice</th><th>Why</th></tr></thead><tbody><tr><td>Rules as switches</td><td>Co-op rule changes were named in single-player code from the start, with the original value wired in, so the co-op branch is a small diff.</td></tr><tr><td>Host-authoritative mirror</td><td>The client runs no world tick. It applies the host's state to a mirror world and predicts only its own Link.</td></tr><tr><td>Keyframe + deltas</td><td>A full room on entry, then changes, with the room hash in every packet. Repainted tiles travel as the operations that painted them.</td></tr><tr><td>Compression</td><td>zstd on any packet it makes smaller: deltas halve, keyframes shrink about nine-fold.</td></tr><tr><td>Reliable input</td><td>ENet's unreliable mode starved input even on loopback, so input is reliable, with redundancy kept for lossy links.</td></tr><tr><td>Handshake checks</td><td>Protocol, simulation version, rules and a content fingerprint must match, with a specific reason on refusal.</td></tr></tbody></table></div><p>Measured: 400 ticks in every live room with zero desyncs, 12 frames of round trip with no mispredictions, and 20% input loss with jitter for 1,200 frames with zero desyncs.</p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="features.html"><small>&larr; Previous</small>Features</a></nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

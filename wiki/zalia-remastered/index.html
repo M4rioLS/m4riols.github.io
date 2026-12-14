@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A 1:1 port of ZALiA, a GameMaker Studio 2 remake of Zelda II: The Adventure of Link, to Godot 4.6. The code may be cleaned up; the behaviour may not c">
+    <title>ZALiA Remastered | M4rioLS Wiki</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../wiki/zalia-remastered/index.html" aria-current="page">Overview</a></li><li><a href="../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Wiki</a></li><li aria-current="page">ZALiA Remastered</li></ol><div class="overview-head"><div><h1>ZALiA Remastered</h1><p class="lead">A 1:1 port of ZALiA, a GameMaker Studio 2 remake of Zelda II: The Adventure of Link, to Godot 4.6. The code may be cleaned up; the behaviour may not change. On top of that: two-player online co-op.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#summary">Summary</a><a class="chip" href="#description">Description</a><a class="chip" href="#pages">Wiki pages</a><a class="chip" href="#status">Status</a><a class="chip" href="#running-it">Running it</a></nav></div><aside class="infobox" aria-label="Quick facts"><div class="ph " role="img" aria-label="Placeholder image: ZALiA Remastered key art"><span>ZALiA Remastered key art</span></div><dl><dt>Engine</dt><dd>Godot 4.6.2 (GDScript)</dd><dt>Port of</dt><dd>ZALiA (GameMaker Studio 2)</dd><dt>Based on</dt><dd>Zelda II: The Adventure of Link</dd><dt>Genre</dt><dd>Side-scrolling action RPG</dd><dt>Tick</dt><dd>60 fps, one ordered step</dd><dt>Players</dt><dd>1&ndash;2, online co-op</dd><dt>Network</dt><dd>ENet (port 27560) or Steam</dd><dt>Status</dt><dd>Core game, overworld and menus done; co-op done</dd></dl></aside></div><section id="summary"><h2>Summary</h2><div class="prose"><p>Side-scrolling rooms and palaces, an overworld map with random encounters, sword combat, spells and level-ups. All 44 ordinary enemy families and all twelve boss rows are ported, along with NPCs, dialogue, items, elevators, puzzles, minigames, the overworld and the menus. Two players can play the whole game together over LAN or Steam.</p><figure class="shot"><div class="ph " role="img" aria-label="Placeholder image: Gameplay screenshot: Link in North Palace"><span>Gameplay screenshot: Link in North Palace</span></div><figcaption>Link in the North Palace, the game's starting room.</figcaption></figure></div></section><section id="description"><h2>Description</h2><div class="prose"><p><strong>A faithful port.</strong> The original GameMaker project is the source of truth, and every ported behaviour cites the file and line it came from. Even the original's known bugs are kept on purpose.</p><p><strong>A simulation you can test.</strong> All game logic lives in a pure simulation layer with no scene tree, no clock and no randomness from outside. That makes the whole game deterministic: the same inputs give the same game, checked by hashing the state every tick.</p><p><strong>Co-op that stays out of the way.</strong> Every place where two players need different rules is a named switch. Single-player uses the original rules, co-op flips them, and nothing else in the game changes.</p></div></section><section id="pages"><h2>Wiki pages</h2><div class="prose"><div class="grid"><a class="card tile" href="mechanics.html"><h3>Game Mechanics</h3><p>Side-scrolling rooms, the overworld, sword and spells, levels and puzzles.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="players.html"><h3>Players</h3><p>Link, his stats and spells, the cucco, and the second player.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="enemies.html"><h3>Enemies</h3><p>Field and palace enemies, the palace bosses, the Shadow and Ganon.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="projectiles.html"><h3>Projectiles</h3><p>Everything that flies: the player's shots and the enemies'.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="features.html"><h3>Features</h3><p>Co-op, menus, saves, settings and the developer tools.</p><span class="card-arrow">Open &rarr;</span></a><a class="card tile" href="design.html"><h3>Design Choices</h3><p>Pure-logic simulation, determinism, ported bugs and host-authoritative co-op.</p><span class="card-arrow">Open &rarr;</span></a></div></div></section><section id="status"><h2>Status</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Part</th><th>State</th></tr></thead><tbody><tr><td>Boot, data, rooms, renderer</td><td>Done</td></tr><tr><td>Enemies (44 families) and bosses (12 rows)</td><td>Done</td></tr><tr><td>Items, NPCs, dialogue, spells, elevators, puzzles, minigame</td><td>Done</td></tr><tr><td>Platforms, burnables, challenges, switches</td><td>Done</td></tr><tr><td>Overworld: map, walking, 622 exits, encounters</td><td>Done</td></tr><tr><td>Menus, front-end screens, save files</td><td>Done</td></tr><tr><td>Remaining cutscenes (waterfall, Shadow boss, ending)</td><td>Open</td></tr><tr><td>Randomizer</td><td>Open</td></tr><tr><td>Polish and parity audit</td><td>Open</td></tr><tr><td>Co-op (M0&ndash;M6)</td><td>Done; Steam two-account test still open</td></tr></tbody></table></div></div></section><section id="running-it"><h2>Running it</h2><div class="prose"><ul><li><code>tools/godot.sh</code> (bash) or <code>tools\godot.cmd</code> (PowerShell): title &rarr; file select &rarr; play.</li><li><code>-- --no-title</code> starts straight in North Palace; <code>-- --room NAME</code> starts in one room.</li><li>Keys: WASD or arrows move, Space jumps, Z or Ctrl attacks, Enter is Start, T is Select, O opens options, F toggles fullscreen.</li><li>Co-op from the file select's MULTIPLAYER row, or <code>--host</code>, <code>--join ADDR</code>, <code>--steam-host</code>, <code>--steam-join LOBBY_ID</code>.</li></ul></div></section><nav class="pager" aria-label="Pages"><a class="next" href="mechanics.html"><small>Next &rarr;</small>Game Mechanics</a></nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

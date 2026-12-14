@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Link: his stats, his moves and his spells, the cucco he turns into, and the second Link who joins in co-op.">
+    <title>ZALiA Remastered - Players | M4rioLS Wiki</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/zalia-remastered/players.html" aria-current="page">Players</a></li><li><a href="../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Wiki</a></li><li><a href="index.html">ZALiA Remastered</a></li><li aria-current="page">Players</li></ol><h1>Players</h1><p class="lead">Link: his stats, his moves and his spells, the cucco he turns into, and the second Link who joins in co-op.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#characters">Characters</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#things-worth-knowing">Things worth knowing</a><a class="chip" href="#controls">Controls</a><a class="chip" href="#co-op-partner">Co-op partner</a></nav><section id="characters"><h2>Characters</h2><div class="prose"><div class="entries"><article class="entry" id="link-player-1"><div class="ph square" role="img" aria-label="Placeholder image: Link (player 1)"><span>Link (player 1)</span></div><div><div class="entry-head"><h3>Link (player 1)</h3><span class="chip">Player</span></div><p>The hero. Sword, shield, spells and three stats that level up. Ported in full, including the details that look wrong but are right.</p><p class="src">Source: <code>sim/sim_pc.gd</code></p></div></article><article class="entry" id="link-player-2"><div class="ph square" role="img" aria-label="Placeholder image: Link (player 2)"><span>Link (player 2)</span></div><div><div class="entry-head"><h3>Link (player 2)</h3><span class="chip">Co-op</span></div><p>The partner's Link, brought in from their own co-op save. Runs on the host and is predicted on the partner's machine.</p><p class="src">Source: <code>net/net_predictor.gd</code></p></div></article><article class="entry" id="cucco"><div class="ph square" role="img" aria-label="Placeholder image: Cucco"><span>Cucco</span></div><div><div class="entry-head"><h3>Cucco</h3><span class="chip">Form</span></div><p>The Fairy spell turns Link into a cucco with its own movement and a fury mode.</p><p class="src">Source: <code>sim/sim_pc.gd</code></p></div></article></div></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Stat</th><th>What it does</th></tr></thead><tbody><tr><td>Attack</td><td>Sword damage.</td></tr><tr><td>Magic</td><td>Lowers spell costs.</td></tr><tr><td>Life</td><td>Lowers damage taken.</td></tr><tr><td>Experience</td><td>Earned from enemies; spent at level-up on one of the three stats.</td></tr></tbody></table></div></div></section><section id="things-worth-knowing"><h2>Things worth knowing</h2><div class="prose"><ul><li>Jumps are balanced left and right; the original NES favoured moving right, and ZALiA corrected it.</li><li>The sword's hitbox appears a frame after the attack starts and stays a frame after it ends, on purpose.</li><li>Holding left and right together is handled the way the original handles it.</li></ul></div></section><section id="controls"><h2>Controls</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Action</th><th>Default</th></tr></thead><tbody><tr><td>Move</td><td>WASD or arrows</td></tr><tr><td>Jump</td><td>Space</td></tr><tr><td>Attack</td><td>Z or Ctrl</td></tr><tr><td>Start</td><td>Enter</td></tr><tr><td>Select</td><td>T</td></tr><tr><td>Options</td><td>O</td></tr><tr><td>Fullscreen</td><td>F</td></tr></tbody></table></div><p>Bindings are Godot input actions, so they can be changed in the Input Map. Player two's keyboard and gamepad are kept apart from player one's.</p></div></section><section id="co-op-partner"><h2>Co-op partner</h2><div class="prose"><ul><li>Hosts and joiners pick a co-op profile on the MP SELECT screen: the host the file to play, the joiner the character to bring.</li><li>Each player has their own camera, their own six sword beams and their own dungeon map.</li><li>Menus and dialogue only pause the player who opened them.</li><li>A dead player respawns from a shared lives pool. There is no revive: that would be new game design.</li></ul></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="mechanics.html"><small>&larr; Previous</small>Game Mechanics</a><a class="next" href="enemies.html"><small>Next &rarr;</small>Enemies</a></nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

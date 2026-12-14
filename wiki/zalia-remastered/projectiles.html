@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="What flies in ZALiA: Link's sword beam and fire, and the rocks, spears, axes, maces and flames that enemies throw.">
+    <title>ZALiA Remastered - Projectiles | M4rioLS Wiki</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../wiki/zalia-remastered/projectiles.html" aria-current="page">Projectiles</a></li><li><a href="../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Wiki</a></li><li><a href="index.html">ZALiA Remastered</a></li><li aria-current="page">Projectiles</li></ol><h1>Projectiles</h1><p class="lead">What flies in ZALiA: Link's sword beam and fire, and the rocks, spears, axes, maces and flames that enemies throw.</p><nav class="jump" aria-label="On this page"><a class="chip" href="#how-projectiles-work">How projectiles work</a><a class="chip" href="#link-s-projectiles">Link's projectiles</a><a class="chip" href="#enemy-projectiles">Enemy projectiles</a></nav><section id="how-projectiles-work"><h2>How projectiles work</h2><div class="prose"><p>Projectiles live in fixed slot pools, as in the original. Link's own shots share one pool of <strong>six</strong> per room; in co-op each player gets their own six. Link's shield blocks some enemy shots, and the Reflect spell sends magic back.</p></div></section><section id="link-s-projectiles"><h2>Link's projectiles</h2><div class="prose"><div class="entries"><article class="entry" id="sword-beam"><div class="ph square" role="img" aria-label="Placeholder image: Sword beam"><span>Sword beam</span></div><div><div class="entry-head"><h3>Sword beam</h3><span class="chip">Player</span></div><p>Fires from the sword while Link's life is full.</p><p class="src">Source: <code>sword_beam.gd</code></p></div></article><article class="entry" id="fire-spell"><div class="ph square" role="img" aria-label="Placeholder image: Fire spell"><span>Fire spell</span></div><div><div class="entry-head"><h3>Fire spell</h3><span class="chip">Spell</span></div><p>With Fire cast, the sword shoots fireballs.</p><p class="src">Source: <code>fireball1.gd, fireball2.gd</code></p></div></article><article class="entry" id="thunder"><div class="ph square" role="img" aria-label="Placeholder image: Thunder"><span>Thunder</span></div><div><div class="entry-head"><h3>Thunder</h3><span class="chip">Spell</span></div><p>Not a projectile but a screen-wide strike on every enemy.</p><p class="src">Source: <code>sim/</code></p></div></article></div></div></section><section id="enemy-projectiles"><h2>Enemy projectiles</h2><div class="prose"><div class="entries"><article class="entry" id="rocks"><div class="ph square" role="img" aria-label="Placeholder image: Rocks"><span>Rocks</span></div><div><div class="entry-head"><h3>Rocks</h3><span class="chip">Thrown</span></div><p>Spat by Octoroks and dropped from above; some come from a rock spawner.</p><p class="src">Source: <code>rock1.gd, rock2.gd, rock3.gd, rock_spawner.gd</code></p></div></article><article class="entry" id="spear"><div class="ph square" role="img" aria-label="Placeholder image: Spear"><span>Spear</span></div><div><div class="entry-head"><h3>Spear</h3><span class="chip">Thrown</span></div><p>Thrown by Moblins.</p><p class="src">Source: <code>spear.gd</code></p></div></article><article class="entry" id="boomerang"><div class="ph square" role="img" aria-label="Placeholder image: Boomerang"><span>Boomerang</span></div><div><div class="entry-head"><h3>Boomerang</h3><span class="chip">Thrown</span></div><p>Thrown by Goriyas and comes back.</p><p class="src">Source: <code>boomerang.gd</code></p></div></article><article class="entry" id="axe"><div class="ph square" role="img" aria-label="Placeholder image: Axe"><span>Axe</span></div><div><div class="entry-head"><h3>Axe</h3><span class="chip">Thrown</span></div><p>Thrown by Dairas.</p><p class="src">Source: <code>axe.gd</code></p></div></article><article class="entry" id="maces"><div class="ph square" role="img" aria-label="Placeholder image: Maces"><span>Maces</span></div><div><div class="entry-head"><h3>Maces</h3><span class="chip">Thrown</span></div><p>Thrown by mace-wielding enemies.</p><p class="src">Source: <code>mace1.gd, mace2.gd</code></p></div></article><article class="entry" id="fireballs-flames"><div class="ph square" role="img" aria-label="Placeholder image: Fireballs & flames"><span>Fireballs & flames</span></div><div><div class="entry-head"><h3>Fireballs & flames</h3><span class="chip">Magic</span></div><p>Fire from Zoras, dragons and bosses.</p><p class="src">Source: <code>fireball1.gd, fireball2.gd, flame1.gd, flame2.gd</code></p></div></article><article class="entry" id="bullets"><div class="ph square" role="img" aria-label="Placeholder image: Bullets"><span>Bullets</span></div><div><div class="entry-head"><h3>Bullets</h3><span class="chip">Magic</span></div><p>Straight shots from palace enemies.</p><p class="src">Source: <code>bullet1.gd, bullet2.gd</code></p></div></article><article class="entry" id="spike-ball"><div class="ph square" role="img" aria-label="Placeholder image: Spike ball"><span>Spike ball</span></div><div><div class="entry-head"><h3>Spike ball</h3><span class="chip">Hazard</span></div><p>A spiked ball.</p><p class="src">Source: <code>spike_ball1.gd</code></p></div></article><article class="entry" id="sound-wave"><div class="ph square" role="img" aria-label="Placeholder image: Sound wave"><span>Sound wave</span></div><div><div class="entry-head"><h3>Sound wave</h3><span class="chip">Magic</span></div><p>A wave attack.</p><p class="src">Source: <code>sound_wave.gd</code></p></div></article><article class="entry" id="geru-rock"><div class="ph square" role="img" aria-label="Placeholder image: Geru rock"><span>Geru rock</span></div><div><div class="entry-head"><h3>Geru rock</h3><span class="chip">Thrown</span></div><p>A rock thrown by a Geru.</p><p class="src">Source: <code>rock_geru.gd</code></p></div></article></div></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="enemies.html"><small>&larr; Previous</small>Enemies</a><a class="next" href="features.html"><small>Next &rarr;</small>Features</a></nav>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>
