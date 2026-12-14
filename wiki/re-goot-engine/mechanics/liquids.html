@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Water, lava and acid change movement unless the Gravity Suit is on; lava and acid hurt.">
+    <title>Liquids - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Liquids</li></ol><h1>Liquids</h1><div class="title-chips"><span class="chip">Physics</span><span class="chip">World</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Liquids"><span>Liquids</span></div><div><p class="lead">Water, lava and acid change movement unless the Gravity Suit is on; lava and acid hurt.</p><div class="stats"><div class="stat"><span class="stat-label">Modes</span><span class="stat-value">4</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#how-it-works">How it works</a><a class="chip" href="#the-four-liquid-modes">The four liquid modes</a><a class="chip" href="#animation-speed">Animation speed</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="how-it-works"><h2>How it works</h2><div class="prose"><ul><li>A body of liquid.</li><li>Drawing: the screen behind the liquid wobbles, a tint is added over it, and the liquid sprite's current frame, stretched over the body, is added on top in horizontal strips that sway and fade with depth (DrawDistortSurf).</li><li>Lava also glows above and below its surface.</li><li>Not drawn: the water's refraction glow and the X-Ray cut-out.</li><li>The one-way platform a Liquid keeps 1 px below its surface.</li><li>A current that lifts the player: in liquid by twice its gravity (once near its top fall speed), in the air by three quarters of it (all of it while jumping up).</li><li>Its area is a 16 x 16 cell scaled by scale, from the origin.</li><li>In a liquid it bubbles: one in 31 cells a step, shooting up and fading.</li></ul></div></section><section id="the-four-liquid-modes"><h2>The four liquid modes</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Mode</th><th>When</th></tr></thead><tbody><tr><td>Normal</td><td>Out of liquid, or in any liquid with the Gravity Suit</td></tr><tr><td>Hydro Boost</td><td>In liquid with Hydro Boost, no Gravity Suit</td></tr><tr><td>Water</td><td>In water without the Gravity Suit</td></tr><tr><td>Lava / acid</td><td>In lava or acid without the Gravity Suit</td></tr></tbody></table></div></div></section><section id="animation-speed"><h2>Animation speed</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Value</th><th>Out of water / Gravity Suit</th><th>Hydro Boost</th><th>Water</th><th>Lava / acid</th></tr></thead><tbody><tr><td>Animation multiplier</td><td>1</td><td>0.75</td><td>0.5</td><td>0.5</td></tr></tbody></table></div></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>LAVA_GLOW</code></td><td><code>Color8(225, 32, 0)</code></td><td></td></tr><tr><td><code>LAVA_GLOW_ALPHA</code></td><td><code>0.75</code></td><td></td></tr><tr><td><code>LAVA_EXTRA_DIST</code></td><td><code>32</code></td><td></td></tr><tr><td><code>bob_acc</code></td><td><code>-1.0 / 256</code></td><td></td></tr><tr><td><code>CELL</code></td><td><code>16</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>liquid.gd</code>, <code>liquid_platform.gd</code>, <code>liquid_updraft.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="grapple.html"><small>&larr; Previous</small>Grapple swinging</a><a class="next" href="doors-hatches.html"><small>Next &rarr;</small>Doors & hatches</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

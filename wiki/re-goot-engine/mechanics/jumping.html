@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jump heights, wall jumps and gravity per liquid.">
+    <title>Jumping & wall jumps - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Jumping & wall jumps</li></ol><h1>Jumping & wall jumps</h1><div class="title-chips"><span class="chip">Air</span><span class="chip">Movement</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Jumping & wall jumps"><span>Jumping & wall jumps</span></div><div><p class="lead">Jump heights, wall jumps and gravity per liquid.</p><div class="stats"><div class="stat"><span class="stat-label">Jump</span><span class="stat-value">4.875 px/step</span></div><div class="stat"><span class="stat-label">Hi-Jump</span><span class="stat-value">6 px/step</span></div><div class="stat"><span class="stat-label">Gravity</span><span class="stat-value">0.109</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#jump-speeds-px-per-step">Jump speeds (px per step)</a><a class="chip" href="#gravity-px-per-step²">Gravity (px per step²)</a><a class="chip" href="#limits">Limits</a><a class="chip" href="#source">Source</a></nav><section id="jump-speeds-px-per-step"><h2>Jump speeds (px per step)</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Value</th><th>Out of water / Gravity Suit</th><th>Hydro Boost</th><th>Water</th><th>Lava / acid</th></tr></thead><tbody><tr><td>Normal jump</td><td>4.875</td><td>3.51</td><td>1.75</td><td>2</td></tr><tr><td>Hi-Jump</td><td>6</td><td>4.32</td><td>2.5</td><td>2.75</td></tr><tr><td>Wall jump</td><td>4.625</td><td>2.125</td><td>1.34375</td><td>1.375</td></tr><tr><td>Hi-Jump wall jump</td><td>5.5</td><td>2.625</td><td>1.46875</td><td>1.5</td></tr><tr><td>Damage boost</td><td>4</td><td>3.25</td><td>2</td><td>2</td></tr></tbody></table></div></div></section><section id="gravity-px-per-step²"><h2>Gravity (px per step²)</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Value</th><th>Out of water / Gravity Suit</th><th>Hydro Boost</th><th>Water</th><th>Lava / acid</th></tr></thead><tbody><tr><td>Gravity</td><td>0.109375</td><td>0.0683594</td><td>0.03125</td><td>0.0351562</td></tr><tr><td>Grapple gravity</td><td>0.21875</td><td>0.109375</td><td>0.0546</td><td>0.0615</td></tr></tbody></table></div></div></section><section id="limits"><h2>Limits</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Max fall speed (soft cap)</td><td>5 px/step (300 px/s)</td></tr><tr><td>Moonfall speed (hard cap)</td><td>32 px/step (1,920 px/s)</td></tr><tr><td>Space Jump works when falling faster than</td><td>2 px/step (120 px/s)</td></tr><tr><td>Air speed: jump / somersault</td><td>1.25 / 1.875 px/step</td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>player_air_states.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="shine-spark.html"><small>&larr; Previous</small>Shine Spark</a><a class="next" href="power-grip.html"><small>Next &rarr;</small>Power Grip</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

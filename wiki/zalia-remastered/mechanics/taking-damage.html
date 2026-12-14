@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How much a hit costs, and what happens to Link.">
+    <title>Taking damage - ZALiA Remastered | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">ZALiA Remastered</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Taking damage</li></ol><h1>Taking damage</h1><div class="title-chips"><span class="chip">Combat</span><span class="chip">Character</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Taking damage"><span>Taking damage</span></div><div><p class="lead">How much a hit costs, and what happens to Link.</p><div class="stats"><div class="stat"><span class="stat-label">Stun</span><span class="stat-value">32 frames</span></div><div class="stat"><span class="stat-label">Knockback</span><span class="stat-value">13</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#the-formula">The formula</a><a class="chip" href="#after-a-hit">After a hit</a><a class="chip" href="#the-damage-table">The damage table</a></nav><section id="the-formula"><h2>The formula</h2><div class="prose"><p>Damage = enemy damage table[Life level &minus; 1][enemy attack level]. Protect or the Ring halves it; both cut it to a third. Every hit costs at least 1.</p></div></section><section id="after-a-hit"><h2>After a hit</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Stun</td><td>32 frames (26 as a cucco)</td></tr><tr><td>Invulnerability</td><td>4 frames</td></tr><tr><td>Knockback</td><td>13 (12 as a cucco)</td></tr><tr><td>Pushback on enemies</td><td>4 px for Link, 12 px for the enemy</td></tr></tbody></table></div></div></section><section id="the-damage-table"><h2>The damage table</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Attack level</th><th>Life 1</th><th>Life 2</th><th>Life 3</th><th>Life 4</th><th>Life 5</th><th>Life 6</th><th>Life 7</th><th>Life 8</th><th>Life 9</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>16</td><td>12</td><td>12</td><td>12</td><td>8</td><td>4</td><td>4</td><td>4</td><td>3</td></tr><tr><td>2</td><td>32</td><td>28</td><td>20</td><td>16</td><td>12</td><td>12</td><td>8</td><td>8</td><td>6</td></tr><tr><td>3</td><td>48</td><td>40</td><td>36</td><td>32</td><td>24</td><td>20</td><td>16</td><td>12</td><td>8</td></tr><tr><td>4</td><td>96</td><td>72</td><td>56</td><td>48</td><td>40</td><td>32</td><td>28</td><td>24</td><td>18</td></tr><tr><td>5</td><td>144</td><td>120</td><td>96</td><td>72</td><td>56</td><td>48</td><td>40</td><td>32</td><td>24</td></tr><tr><td>6</td><td>224</td><td>160</td><td>128</td><td>112</td><td>96</td><td>80</td><td>64</td><td>48</td><td>36</td></tr><tr><td>7</td><td>224</td><td>192</td><td>160</td><td>144</td><td>128</td><td>112</td><td>96</td><td>80</td><td>60</td></tr><tr><td>8</td><td>240</td><td>208</td><td>176</td><td>160</td><td>144</td><td>128</td><td>112</td><td>96</td><td>72</td></tr></tbody></table></div></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="levels.html"><small>&larr; Previous</small>Experience & levels</a><a class="next" href="sword.html"><small>Next &rarr;</small>Sword combat</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

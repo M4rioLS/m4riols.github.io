@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patrols a ledge and shoots pirate beams at the player.">
+    <title>Space Pirate - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html" aria-current="page">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../enemies.html">Enemies</a></li><li aria-current="page">Space Pirate</li></ol><h1>Space Pirate</h1><div class="title-chips"><span class="chip">Pirate</span><span class="chip">Re-Boot enemies</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Space Pirate"><span>Space Pirate</span></div><div><p class="lead">Patrols a ledge and shoots pirate beams at the player.</p><div class="stats"><div class="stat"><span class="stat-label">Health</span><span class="stat-value">90</span></div><div class="stat"><span class="stat-label">Contact damage</span><span class="stat-value">20</span></div><div class="stat"><span class="stat-label">Size</span><span class="stat-value">14 &times; 47 px</span></div><div class="stat"><span class="stat-label">Variants</span><span class="stat-value">2</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#variants">Variants</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#drops">Drops</a><a class="chip" href="#weaknesses-resistances">Weaknesses & resistances</a><a class="chip" href="#attacks">Attacks</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>A space pirate patrolling a ledge.</li><li>It runs (up to 90 steps, or to the ledge's end) and stands, breathing, a while, turning around at walls and after standing.</li><li>A player in front of it at its height (up to the first solid, 160 px at most) makes it stop and fire two beams, then carry on.</li><li>Gravity is weaker in liquids, where it makes splashes as a large entity.</li><li>Its palette (palette) gives the colour of its kind.</li></ul></div></section><section id="variants"><h2>Variants</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Variant</th><th>Health</th><th>Contact damage</th></tr></thead><tbody><tr><td>Green</td><td>90</td><td>20</td></tr><tr><td>Grey</td><td>20</td><td>15</td></tr></tbody></table></div></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Health</td><td>90</td></tr><tr><td>Contact damage</td><td>20</td></tr><tr><td>Hit box</td><td>14 &times; 47 px</td></tr><tr><td>Death</td><td>Chain of explosions</td></tr></tbody></table></div><p class="note">For reference: the player starts with 99 energy and each Energy Tank adds 100. The Varia and Gravity suits each halve damage taken.</p></div></section><section id="drops"><h2>Drops</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Drop</th><th>Weight</th><th>Share</th></tr></thead><tbody><tr><td>Nothing</td><td>32</td><td>24%</td></tr><tr><td>Energy (small)</td><td>18</td><td>13%</td></tr><tr><td>Energy (large)</td><td>20</td><td>15%</td></tr><tr><td>Missile</td><td>12</td><td>9%</td></tr><tr><td>Super Missile</td><td>40</td><td>30%</td></tr><tr><td>Power Bomb</td><td>8</td><td>6%</td></tr></tbody></table></div><p class="note">Shares are the base odds. At low energy an enemy that can drop energy always does; ammo the player is short of is favoured.</p></div></section><section id="weaknesses-resistances"><h2>Weaknesses & resistances</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Weapon</th><th>Effect</th></tr></thead><tbody><tr><td>Power Beam</td><td>Immune</td></tr><tr><td>Missiles</td><td>&times;2 damage</td></tr><tr><td>Expl_Splash.Missile</td><td>&times;2 damage</td></tr><tr><td>Super Missiles</td><td>&times;2 damage</td></tr><tr><td>Expl_Splash.Super_Missile</td><td>&times;2 damage</td></tr><tr><td>Everything else</td><td>Normal damage</td></tr></tbody></table></div></div></section><section id="attacks"><h2>Attacks</h2><div class="prose"><ul><li><a href="../projectiles/pirate-beam.html">Pirate beam</a></li></ul></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><p>Named constants and settings from the code. Steps are 1/60 s.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>STAND_SEQ</code></td><td><code>[2, 1, 0, 1, 2, 3, 4, 3, 2]</code></td><td></td></tr><tr><td><code>SHOOT_SEQ</code></td><td><code>[0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0]</code></td><td></td></tr><tr><td><code>GRAV</code></td><td><code>[0.11, 0.05]</code></td><td>Grav[in liquid].</td></tr><tr><td><code>SHOT_OFFSETS</code></td><td><code>[Vector2(-1, 8), Vector2(11, 1)]</code></td><td></td></tr><tr><td><code>move_speed</code></td><td><code>1.0</code></td><td></td></tr><tr><td><code>max_grav</code></td><td><code>2.0</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>npc_pirate.gd</code>, <code>space_pirate_green.tscn</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="side-hopper.html"><small>&larr; Previous</small>Side Hopper</a><a class="next" href="tripper.html"><small>Next &rarr;</small>Tripper</a></nav><p class="back"><a href="../enemies.html">&larr; All enemies</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

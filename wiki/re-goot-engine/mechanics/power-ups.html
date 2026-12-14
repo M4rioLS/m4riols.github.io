@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="All 29 items, with their in-game text.">
+    <title>Power-ups - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Power-ups</li></ol><h1>Power-ups</h1><div class="title-chips"><span class="chip">Items</span><span class="chip">Player systems</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Power-ups"><span>Power-ups</span></div><div><p class="lead">All 29 items, with their in-game text.</p><div class="stats"><div class="stat"><span class="stat-label">Items</span><span class="stat-value">29</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#how-it-works">How it works</a><a class="chip" href="#every-item">Every item</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="how-it-works"><h2>How it works</h2><div class="prose"><ul><li>Item and its 30 children as one node with a kind: an item or expansion lying in a room.</li><li>The player touching its box (grown 2 px; not while it is still inside a breakable block, where it is hidden too) collects it: abilities switch on, expansions add to energy / ammo, suits start their pickup animation (SuitPickupAnim).</li><li>The room shows its message (GameRoom.message box: abilities pause the game for it, expansions don't).</li><li>Its map icon shows on its square: frame 0 for an ability, 1 for an expansion, 2 once the square's items are all taken (1 while an expansion is left beside a taken ability).</li><li>The item stays in the room; a player who has it passes through it, and it is not drawn on that player's screen (_gone_here).</li><li>With GameRules.shared items, a player touching it collects it for every player in the session who lacks it: each gets it and its message, and it is gone for all.</li></ul></div></section><section id="every-item"><h2>Every item</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Item</th><th>In-game text</th></tr></thead><tbody><tr><td>Morph Ball</td><td>Press Morph or Down twice to morph into a ball.</td></tr><tr><td>Bomb</td><td>Morph and press Fire to set.</td></tr><tr><td>Spring Ball</td><td>You can now jump during Morph Ball.</td></tr><tr><td>Boost Ball</td><td>During Morph Ball, hold Sprint to charge and release to boost.</td></tr><tr><td>Magni Ball</td><td>Climb magnetic tracks.</td></tr><tr><td>Spider Ball</td><td>Climb any terrain.</td></tr><tr><td>Charge Beam</td><td>Hold Fire to charge your beam and release to fire a charge shot.</td></tr><tr><td>Ice Beam</td><td>Your beam can now freeze most enemies.</td></tr><tr><td>Wave Beam</td><td>Your beam now passes through walls.</td></tr><tr><td>Spazer</td><td>Fire 3 beams at once.</td></tr><tr><td>Plasma Beam</td><td>Your beam now pierces enemies.</td></tr><tr><td>Grapple Beam</td><td>Hook onto and swing from magnetic grapple points.</td></tr><tr><td>Gravity Coil</td><td>Attaches to any surface.</td></tr><tr><td>Power Grip</td><td>Grab and hang from ledges and corners.</td></tr><tr><td>Hi-Jump Boots</td><td>Jump height increased.</td></tr><tr><td>Space Jump</td><td>Jump continuously in the air.</td></tr><tr><td>Screw Attack</td><td>Damage enemies during spin jump.</td></tr><tr><td>Speed Booster</td><td>Hold Sprint while moving to run extremely fast. Crouch during Speed Boost to charge a Shine Spark.</td></tr><tr><td>Chain Spark</td><td>Allows wall jumping during Shine Spark.</td></tr><tr><td>Accel Dash</td><td>Tap Dodge to perform a dash. Dashing grants invulnerability.</td></tr><tr><td>Hydro Boost</td><td>Increased movement in liquid. Tap Dodge to boost in any direction.</td></tr><tr><td>Scan Visor</td><td>Scan objects and creatures.</td></tr><tr><td>X-Ray Visor</td><td>Reveals destroyable blocks and hidden pathways.</td></tr><tr><td>Varia Suit</td><td>Traverse heated and cold areas undamaged. Halves damage taken.</td></tr><tr><td>Gravity Suit</td><td>Free movement in liquid and no lava damage. Halves damage taken.</td></tr><tr><td>Energy Tank</td><td>Maximum energy increased by 100 units.</td></tr><tr><td>Missile</td><td>Fire a Missile.</td></tr><tr><td>Super Missile</td><td>Fire a Super Missile.</td></tr><tr><td>Power Bomb</td><td>Set a Power Bomb in Morph Ball.</td></tr><tr><td>Ice Missile</td><td>Missiles and super missiles freeze most enemies.</td></tr><tr><td>Diffusion Missile</td><td>Missiles can be charged; a charged one bursts around where it hits.</td></tr><tr><td>Ice Bomb</td><td>Bombs and power bombs freeze most enemies they don't destroy.</td></tr></tbody></table></div></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>item_id</code></td><td><code>0</code></td><td></td></tr><tr><td><code>amount</code></td><td><code>-1</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>item_pickup.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="xray-visor.html"><small>&larr; Previous</small>X-Ray Visor</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

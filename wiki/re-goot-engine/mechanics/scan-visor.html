@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scan objects and creatures for information.">
+    <title>Scan Visor - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Scan Visor</li></ol><h1>Scan Visor</h1><div class="title-chips"><span class="chip">Visor</span><span class="chip">Player systems</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Scan Visor"><span>Scan Visor</span></div><div><p class="lead">Scan objects and creatures for information.</p><div class="stats"><div class="stat"><span class="stat-label">Item</span><span class="stat-value">Scan Visor</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#how-it-works">How it works</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="how-it-works"><h2>How it works</h2><div class="prose"><ul><li>The scan visor's reticle, in screen pixels on its own layer just under the UI.</li><li>The player makes it when the visor is switched on and kills it when it is off; it fades in and out by 0.1 a step and is freed once gone.</li><li>While the game runs it moves 5 px a step with the visor stick or keys or, with keyboard and mouse, follows the mouse once it moves, kept on the screen.</li></ul></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>SPEED</code></td><td><code>5.0</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>scan_visor.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="suits-damage.html"><small>&larr; Previous</small>Suits, energy & damage</a><a class="next" href="xray-visor.html"><small>Next &rarr;</small>X-Ray Visor</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

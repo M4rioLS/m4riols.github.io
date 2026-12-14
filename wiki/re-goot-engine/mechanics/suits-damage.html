@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Energy, tanks, suit damage reduction, heat and cold.">
+    <title>Suits, energy & damage - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Suits, energy & damage</li></ol><h1>Suits, energy & damage</h1><div class="title-chips"><span class="chip">Systems</span><span class="chip">Player systems</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Suits, energy & damage"><span>Suits, energy & damage</span></div><div><p class="lead">Energy, tanks, suit damage reduction, heat and cold.</p><div class="stats"><div class="stat"><span class="stat-label">Start energy</span><span class="stat-value">99</span></div><div class="stat"><span class="stat-label">Per tank</span><span class="stat-value">+100</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#how-it-works">How it works</a><a class="chip" href="#energy-ammo">Energy & ammo</a><a class="chip" href="#damage-reduction">Damage reduction</a><a class="chip" href="#rooms-that-hurt">Rooms that hurt</a><a class="chip" href="#pvp-scaling">PvP scaling</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="how-it-works"><h2>How it works</h2><div class="prose"><ul><li>Player's side of the damage plumbing.</li></ul></div></section><section id="energy-ammo"><h2>Energy & ammo</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Starting energy</td><td>99</td></tr><tr><td>Energy Tank</td><td>+100 maximum energy</td></tr><tr><td>Missile / Super Missile / Power Bomb expansion</td><td>+5 each</td></tr><tr><td>Low-energy alarm</td><td>Below max(30, tanks &times; 10)</td></tr></tbody></table></div></div></section><section id="damage-reduction"><h2>Damage reduction</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Suits</th><th>Damage taken</th></tr></thead><tbody><tr><td>None</td><td>100%</td></tr><tr><td>Varia Suit</td><td>50%</td></tr><tr><td>Gravity Suit</td><td>50%</td></tr><tr><td>Both</td><td>25%</td></tr></tbody></table></div></div></section><section id="rooms-that-hurt"><h2>Rooms that hurt</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Room</th><th>Damage</th><th>Protected by</th></tr></thead><tbody><tr><td>Heated</td><td>1 every 4 steps (every 6 with the Gravity Suit)</td><td>Varia Suit</td></tr><tr><td>Cold</td><td>2 every 4 steps (every 6 with the Gravity Suit)</td><td>Varia Suit</td></tr><tr><td>Lava</td><td>Constant drain</td><td>Gravity Suit</td></tr><tr><td>Acid</td><td>Constant drain</td><td>Nothing (Gravity Suit slows it)</td></tr></tbody></table></div></div></section><section id="pvp-scaling"><h2>PvP scaling</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Damage between players</td><td>&times;0.2, at most 50, then the suit's reduction</td></tr><tr><td>Beam / missile / super / contact</td><td>4 / 20 / 50 / 50</td></tr><tr><td>Freeze time</td><td>120 steps (2.00 s)</td></tr><tr><td>Refreeze gap</td><td>60 steps (1.00 s)</td></tr><tr><td>Shatter</td><td>&times;2 damage</td></tr><tr><td>Spawn protection</td><td>180 steps (3.00 s)</td></tr></tbody></table></div></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>PVP_SCALE</code></td><td><code>0.2</code></td><td>The weapons' damage is made for enemies (a beam 20, a missile 100, the Speed Booster and Screw Attack 2000) while a player has 99 energy a tank: a beam shot takes 4, a missile 20, a Super Missile or a contact attack 50.</td></tr><tr><td><code>PVP_MAX</code></td><td><code>50.0</code></td><td></td></tr><tr><td><code>PVP_FREEZE_TIME</code></td><td><code>120</code></td><td></td></tr><tr><td><code>PVP_REFREEZE_GAP</code></td><td><code>60</code></td><td></td></tr><tr><td><code>PVP_SHATTER_MULT</code></td><td><code>2.0</code></td><td></td></tr><tr><td><code>PVP_SPAWN_SHIELD</code></td><td><code>180</code></td><td>PvP: steps a player that joined or played again can't hurt or be hurt by the other players (pvp shield; counting once its intro is over). Attacking ends it.</td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>player_damage.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="puzzle-pieces.html"><small>&larr; Previous</small>Puzzle pieces</a><a class="next" href="scan-visor.html"><small>Next &rarr;</small>Scan Visor</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

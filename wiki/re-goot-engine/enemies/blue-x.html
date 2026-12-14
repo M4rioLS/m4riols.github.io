@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The ice X parasite: bobs until the player is near, then swoops.">
+    <title>Blue X - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html" aria-current="page">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../enemies.html">Enemies</a></li><li aria-current="page">Blue X</li></ol><h1>Blue X</h1><div class="title-chips"><span class="chip">X parasite</span><span class="chip">Metroid Fusion enemies</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Blue X"><span>Blue X</span></div><div><p class="lead">The ice X parasite: bobs until the player is near, then swoops.</p><div class="stats"><div class="stat"><span class="stat-label">Health</span><span class="stat-value">10</span></div><div class="stat"><span class="stat-label">Contact damage</span><span class="stat-value">0</span></div><div class="stat"><span class="stat-label">Size</span><span class="stat-value">12 &times; 12 px</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#drops">Drops</a><a class="chip" href="#weaknesses-resistances">Weaknesses & resistances</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>Metroid Fusion's Blue X, the ice X parasite.</li><li>It bobs in place until the player comes within 80 px (both ways), then swoops at a point 18 px above their feet: on each axis it speeds up towards the point, overshoots, slows and turns back (a turn every pass, so it weaves round them).</li><li>Touching the player while it moves, it is absorbed: it sticks to them and shrinks away over 22 steps.</li><li>The Varia Suit decides what that does.</li><li>Without it the X is deadly: absorbing it costs 3 energy a step (69 in all), the last with a knock back.</li><li>With it the player is immune to it and gains 30 energy, and the X flees instead of chasing: it swoops away from the player for 150 steps (2.5 s), then speeds off in the way it was going, gone once it is out of the camera's reach.</li><li>(Fusion's ice X flee towards a point of the room once the Varia is back; here they flee the player, and chase again should the player take the suit off.) Shots don't hurt it; any hit stuns it for 240 steps (4 s), still absorbable.</li><li>It flies through walls.</li><li>Positions are kept in Fusion's quarter pixels (sub), as are its speeds.</li></ul></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Health</td><td>10</td></tr><tr><td>Hit box</td><td>12 &times; 12 px</td></tr></tbody></table></div><p class="note">For reference: the player starts with 99 energy and each Energy Tank adds 100. The Varia and Gravity suits each halve damage taken.</p></div></section><section id="drops"><h2>Drops</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Drop</th><th>Weight</th><th>Share</th></tr></thead><tbody><tr><td>Nothing</td><td>32</td><td>97%</td></tr><tr><td>Energy (small)</td><td>1</td><td>3%</td></tr><tr><td>Energy (large)</td><td>0</td><td>0%</td></tr><tr><td>Missile</td><td>0</td><td>0%</td></tr><tr><td>Super Missile</td><td>0</td><td>0%</td></tr><tr><td>Power Bomb</td><td>0</td><td>0%</td></tr></tbody></table></div><p class="note">Shares are the base odds. At low energy an enemy that can drop energy always does; ammo the player is short of is favoured.</p></div></section><section id="weaknesses-resistances"><h2>Weaknesses & resistances</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Weapon</th><th>Effect</th></tr></thead><tbody><tr><td>All beams</td><td>Immune</td></tr><tr><td>Charged beams</td><td>Immune</td></tr><tr><td>All explosives</td><td>Immune</td></tr><tr><td>Explosion splash</td><td>Immune</td></tr><tr><td>Contact attacks (all)</td><td>Immune</td></tr><tr><td>Everything else</td><td>Normal damage</td></tr></tbody></table></div></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><p>Named constants and settings from the code. Steps are 1/60 s.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>NEAR</code></td><td><code>80.0</code></td><td>SpriteUtilCheckSamusNearSpriteLeftRight(5 blocks, 5 blocks): the player's middle this near.</td></tr><tr><td><code>SPEED_CAP</code></td><td><code>30</code></td><td></td></tr><tr><td><code>AIM_ABOVE_FEET</code></td><td><code>18.0</code></td><td></td></tr><tr><td><code>FLEE_REACH</code></td><td><code>96.0</code></td><td>Fleeing, the point it swoops at is this far from the player, through it.</td></tr><tr><td><code>STUN_TIME</code></td><td><code>240</code></td><td></td></tr><tr><td><code>FLEE_SWOOP</code></td><td><code>150</code></td><td></td></tr><tr><td><code>SCALE_STEP</code></td><td><code>8</code></td><td></td></tr><tr><td><code>SCALE_END</code></td><td><code>80</code></td><td></td></tr><tr><td><code>DRAIN</code></td><td><code>3.0</code></td><td></td></tr><tr><td><code>ABSORB_ENERGY</code></td><td><code>30</code></td><td>The energy the Varia Suit takes from it.</td></tr><tr><td><code>GLOW_TIME</code></td><td><code>28</code></td><td>The absorption's glow over the player (BlueXAbsorbtion: 28 steps, then it fades).</td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>fusion_blue_x.gd</code>, <code>fusion_blue_x.tscn</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="zoa.html"><small>&larr; Previous</small>Zoa</a><a class="next" href="powamp.html"><small>Next &rarr;</small>Powamp</a></nav><p class="back"><a href="../enemies.html">&larr; All enemies</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

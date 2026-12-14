@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A wasp-like hunter that swoops and spits acid.">
+    <title>Kihunter - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html" aria-current="page">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../enemies.html">Enemies</a></li><li aria-current="page">Kihunter</li></ol><h1>Kihunter</h1><div class="title-chips"><span class="chip">Flyer</span><span class="chip">Super Metroid enemies</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Kihunter"><span>Kihunter</span></div><div><p class="lead">A wasp-like hunter that swoops and spits acid.</p><div class="stats"><div class="stat"><span class="stat-label">Health</span><span class="stat-value">60</span></div><div class="stat"><span class="stat-label">Contact damage</span><span class="stat-value">20</span></div><div class="stat"><span class="stat-label">Size</span><span class="stat-value">16 &times; 36 px</span></div><div class="stat"><span class="stat-label">Variants</span><span class="stat-value">3</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#variants">Variants</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#drops">Drops</a><a class="chip" href="#weaknesses-resistances">Weaknesses & resistances</a><a class="chip" href="#attacks">Attacks</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>Super Metroid's Kihunter, the wasp-like hunter in green (Crateria, Brinstar), yellow (Wrecked Ship) and red (Norfair), its colours from palette.</li><li>Flying, it bobs 16 px above and below where it was placed and drifts sideways a pixel a step, turning at walls.</li><li>A player within 96 px across and at least 32 px below makes it swoop: half an ellipse through the player's spot (as wide as it was away, as deep as the player was below), sped up 1/8 of a 256th of a turn each step up to 2.</li><li>Hurt down to wings life, it loses its wings (they flutter away) and drops; from then on it hops at the player (2 px a step across, 7 or 8 px up) and, landing within 96 px of them, spits a glob of acid at them.</li><li>Its position is its body's middle; the hopping frames stand on its feet, MID px below.</li></ul></div></section><section id="variants"><h2>Variants</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Variant</th><th>Health</th><th>Contact damage</th></tr></thead><tbody><tr><td>Green</td><td>60</td><td>20</td></tr><tr><td>Yellow</td><td>360</td><td>60</td></tr><tr><td>Red</td><td>1,800</td><td>200</td></tr></tbody></table></div></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Health</td><td>60</td></tr><tr><td>Contact damage</td><td>20</td></tr><tr><td>Hit box</td><td>16 &times; 36 px</td></tr><tr><td>Death</td><td>Large burst</td></tr></tbody></table></div><p class="note">For reference: the player starts with 99 energy and each Energy Tank adds 100. The Varia and Gravity suits each halve damage taken.</p></div></section><section id="drops"><h2>Drops</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Drop</th><th>Weight</th><th>Share</th></tr></thead><tbody><tr><td>Nothing</td><td>32</td><td>24%</td></tr><tr><td>Energy (small)</td><td>10</td><td>7%</td></tr><tr><td>Energy (large)</td><td>30</td><td>22%</td></tr><tr><td>Missile</td><td>20</td><td>15%</td></tr><tr><td>Super Missile</td><td>30</td><td>22%</td></tr><tr><td>Power Bomb</td><td>10</td><td>7%</td></tr></tbody></table></div><p class="note">Shares are the base odds. At low energy an enemy that can drop energy always does; ammo the player is short of is favoured.</p></div></section><section id="weaknesses-resistances"><h2>Weaknesses & resistances</h2><div class="prose"><p>Every weapon does normal damage, except the Grapple Beam, which does none.</p></div></section><section id="attacks"><h2>Attacks</h2><div class="prose"><ul><li><a href="../projectiles/kihunter-acid.html">Kihunter acid</a></li></ul></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><p>Named constants and settings from the code. Steps are 1/60 s.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>MID</code></td><td><code>18.0</code></td><td></td></tr><tr><td><code>REACH</code></td><td><code>96.0</code></td><td>How close across the player must be for a swoop / a spit.</td></tr><tr><td><code>HOP_GRAV</code></td><td><code>0.875</code></td><td>Its weight once it walks (0xE000 / 0x10000 px per step per step).</td></tr><tr><td><code>SPIT_FRAME</code></td><td><code>5</code></td><td></td></tr><tr><td><code>wings_life</code></td><td><code>0.0</code></td><td>The life at which it loses its wings (khr_parameter_1; 0: half its life).</td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>kihunter.gd</code>, <code>kihunter_green.tscn</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="crocomire.html"><small>&larr; Previous</small>Crocomire</a><a class="next" href="metroid.html"><small>Next &rarr;</small>Metroid</a></nav><p class="back"><a href="../enemies.html">&larr; All enemies</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

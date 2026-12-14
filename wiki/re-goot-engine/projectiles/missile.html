@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Opens missile hatches and breaks missile blocks. Its damage grows with the Fusion upgrades.">
+    <title>Missile - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html" aria-current="page">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../projectiles.html">Projectiles</a></li><li aria-current="page">Missile</li></ol><h1>Missile</h1><div class="title-chips"><span class="chip">Ammo</span><span class="chip">Missiles & bombs</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Missile"><span>Missile</span></div><div><p class="lead">Opens missile hatches and breaks missile blocks. Its damage grows with the Fusion upgrades.</p><div class="stats"><div class="stat"><span class="stat-label">Damage</span><span class="stat-value">100</span></div><div class="stat"><span class="stat-label">Fire delay</span><span class="stat-value">9 steps</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>MissileShot and SuperMissileShot, one class with is super: an explosive that speeds up to 10 px / step (super: 15.75) and grows out of the cannon.</li><li>It breaks nothing itself (its explosion does).</li><li>It trails smoke (in liquids it bubbles, 5i); the super missile shakes the screen when it explodes.</li><li>Ice ones freeze what they hit (as the charged Ice Beam does: freeze type 2); diffusion ones can be charged, and a charged one bursts (DiffusionFlake): into snowflakes with the ice missile, else into fire.</li><li>A missile (not a super missile) is also faster with each.</li><li>An explosion breaks blocks once, hurts for 6 steps (inheriting its source's i-frames) and is gone.</li></ul></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Damage</td><td>100 &rarr; 133 with one upgrade &rarr; 150 with Ice + Diffusion</td></tr><tr><td>Fire delay</td><td>9 steps (10 with upgrades)</td></tr><tr><td>Speed</td><td>Launches at 5 px/step and speeds up to 10 px/step</td></tr><tr><td>Expansion</td><td>+5 missiles each</td></tr><tr><td>PvP</td><td>&times;0.2, at most 50; shatters a frozen player for double damage</td></tr></tbody></table></div></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>TOP_SPEED</code></td><td><code>[10.0, 11.67, 13.33, 13.33]</code></td><td>A missile's top speed by tier. Fusion's are faster than its super missile (6 px / step) by 28 / 24 and 32 / 24; here they follow the missile.</td></tr><tr><td><code>FREEZE_TIME</code></td><td><code>240</code></td><td>Fusion's 4 seconds.</td></tr><tr><td><code>HEAVY_DRAG</code></td><td><code>0.85</code></td><td>A heavy missile's (in a Nightmare's gravity field): the speed it keeps a step, its fall's growth a step, and its top fall speed.</td></tr><tr><td><code>HEAVY_FALL</code></td><td><code>0.25</code></td><td></td></tr><tr><td><code>HEAVY_FALL_MAX</code></td><td><code>10.5</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>missile.gd</code>, <code>explosive.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="hyper-beam.html"><small>&larr; Previous</small>Hyper Beam</a><a class="next" href="super-missile.html"><small>Next &rarr;</small>Super Missile</a></nav><p class="back"><a href="../projectiles.html">&larr; All projectiles</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A screen-filling blast that breaks power bomb blocks.">
+    <title>Power Bomb - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html" aria-current="page">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../projectiles.html">Projectiles</a></li><li aria-current="page">Power Bomb</li></ol><h1>Power Bomb</h1><div class="title-chips"><span class="chip">Bomb</span><span class="chip">Missiles & bombs</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Power Bomb"><span>Power Bomb</span></div><div><p class="lead">A screen-filling blast that breaks power bomb blocks.</p><div class="stats"><div class="stat"><span class="stat-label">Damage</span><span class="stat-value">40</span></div><div class="stat"><span class="stat-label">Delay</span><span class="stat-value">30 steps</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>Hurts what it touches while its 70-step fuse burns, then bomb-jumps a player close by (unless holding down) and explodes into a PowerBombExplosion.</li><li>The Power Bomb's blast, an ellipse that grows fast then slows to its full size over 75 steps, fading out over the last 15.</li><li>Every step it breaks bomb / power bomb / chain blocks and hurts what it covers (one damage box the size of the blast).</li><li>Drawn as three filled ellipses, a ripple over 1.1 times its size in front of it (distort).</li></ul></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Damage</td><td>40 per hit of the blast</td></tr><tr><td>Delay after</td><td>30 steps (0.50 s)</td></tr><tr><td>Expansion</td><td>+5 each</td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>power_bomb.gd</code>, <code>power_bomb_explosion.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="morph-bomb.html"><small>&larr; Previous</small>Morph Bomb</a><a class="next" href="ice-bomb.html"><small>Next &rarr;</small>Ice Bomb</a></nav><p class="back"><a href="../projectiles.html">&larr; All projectiles</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

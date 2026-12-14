@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Super Metroid's Ripper II.">
+    <title>Ripper II - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html" aria-current="page">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../enemies.html">Enemies</a></li><li aria-current="page">Ripper II</li></ol><h1>Ripper II</h1><div class="title-chips"><span class="chip">Flyer</span><span class="chip">Super Metroid enemies</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Ripper II"><span>Ripper II</span></div><div><p class="lead">Super Metroid's Ripper II.</p><div class="stats"><div class="stat"><span class="stat-label">Health</span><span class="stat-value">200</span></div><div class="stat"><span class="stat-label">Contact damage</span><span class="stat-value">10</span></div><div class="stat"><span class="stat-label">Size</span><span class="stat-value">26 &times; 11 px</span></div><div class="stat"><span class="stat-label">Variants</span><span class="stat-value">2</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#variants">Variants</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#drops">Drops</a><a class="chip" href="#weaknesses-resistances">Weaknesses & resistances</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>Super Metroid's Ripper, Ripper II and Skultera: they fly (swim) like Ripper, through all their frames in turn; turning, they show turn sprite (if they have one) instead of stopping on frame 3.</li><li>Flies straight along, turning back at walls (it doesn't follow slopes).</li><li>The way it faces when placed (image xscale) is where it starts.</li><li>With Ripper's animation, which both rippers share: a 4-frame cycle, and on turning it stops for 5 steps on its turning frame before flying back.</li></ul></div></section><section id="variants"><h2>Variants</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Variant</th><th>Health</th><th>Contact damage</th><th>Flying speed</th></tr></thead><tbody><tr><td>Green</td><td>200</td><td>10</td><td>2</td></tr><tr><td>Red</td><td>200</td><td>10</td><td>2</td></tr></tbody></table></div></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Health</td><td>200</td></tr><tr><td>Contact damage</td><td>10</td></tr><tr><td>Hit box</td><td>26 &times; 11 px</td></tr><tr><td>Flying speed</td><td>2 px/step (120 px/s)</td></tr></tbody></table></div><p class="note">For reference: the player starts with 99 energy and each Energy Tank adds 100. The Varia and Gravity suits each halve damage taken.</p></div></section><section id="drops"><h2>Drops</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Drop</th><th>Weight</th><th>Share</th></tr></thead><tbody><tr><td>Nothing</td><td>32</td><td>24%</td></tr><tr><td>Energy (small)</td><td>10</td><td>8%</td></tr><tr><td>Energy (large)</td><td>30</td><td>23%</td></tr><tr><td>Missile</td><td>10</td><td>8%</td></tr><tr><td>Super Missile</td><td>40</td><td>30%</td></tr><tr><td>Power Bomb</td><td>8</td><td>6%</td></tr></tbody></table></div><p class="note">Shares are the base odds. At low energy an enemy that can drop energy always does; ammo the player is short of is favoured.</p></div></section><section id="weaknesses-resistances"><h2>Weaknesses & resistances</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Weapon</th><th>Effect</th></tr></thead><tbody><tr><td>All beams</td><td>Immune</td></tr><tr><td>Charged beams</td><td>Immune</td></tr><tr><td>Missiles</td><td>Normal damage</td></tr><tr><td>Expl_Splash.Missile</td><td>Normal damage</td></tr><tr><td>Super Missiles</td><td>Normal damage</td></tr><tr><td>Expl_Splash.Super_Missile</td><td>Normal damage</td></tr><tr><td>Bombs</td><td>Immune</td></tr><tr><td>Expl_Splash.Bomb</td><td>Immune</td></tr><tr><td>Power Bombs</td><td>Normal damage</td></tr><tr><td>Expl_Splash.Power_Bomb</td><td>Normal damage</td></tr><tr><td>Boost Ball</td><td>Immune</td></tr><tr><td>Everything else</td><td>Normal damage</td></tr></tbody></table></div></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><p>Named constants and settings from the code. Steps are 1/60 s.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>SEQ</code></td><td><code>[0, 1, 2, 1]</code></td><td></td></tr><tr><td><code>fly_speed</code></td><td><code>1.0</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>sm_ripper.gd</code>, <code>sm_ripper2_green.tscn</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="reo.html"><small>&larr; Previous</small>Reo</a><a class="next" href="sciser.html"><small>Next &rarr;</small>Sciser</a></nav><p class="back"><a href="../enemies.html">&larr; All enemies</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

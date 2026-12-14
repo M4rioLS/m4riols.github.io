@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Momentum builds from a run to a sprint, then the Speed Booster.">
+    <title>Running, sprinting & Speed Booster - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Running, sprinting & Speed Booster</li></ol><h1>Running, sprinting & Speed Booster</h1><div class="title-chips"><span class="chip">Ground</span><span class="chip">Movement</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Running, sprinting & Speed Booster"><span>Running, sprinting & Speed Booster</span></div><div><p class="lead">Momentum builds from a run to a sprint, then the Speed Booster.</p><div class="stats"><div class="stat"><span class="stat-label">Run</span><span class="stat-value">2.75 px/step</span></div><div class="stat"><span class="stat-label">Sprint</span><span class="stat-value">4.75 px/step</span></div><div class="stat"><span class="stat-label">Speed Boost</span><span class="stat-value">9.75 px/step</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#top-speeds-px-per-step">Top speeds (px per step)</a><a class="chip" href="#acceleration-px-per-step²">Acceleration (px per step²)</a><a class="chip" href="#friction">Friction</a><a class="chip" href="#speed-booster">Speed Booster</a><a class="chip" href="#source">Source</a></nav><section id="top-speeds-px-per-step"><h2>Top speeds (px per step)</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Value</th><th>Out of water / Gravity Suit</th><th>Hydro Boost</th><th>Water</th><th>Lava / acid</th></tr></thead><tbody><tr><td>Run</td><td>2.75</td><td>2.25</td><td>1.75</td><td>1.75</td></tr><tr><td>Sprint</td><td>4.75</td><td>3.75</td><td>2.75</td><td>2.75</td></tr><tr><td>Speed Boost</td><td>9.75</td><td>8.75</td><td>6.75</td><td>6.75</td></tr><tr><td>Moonwalk</td><td>1.25</td><td>1.25</td><td>0.75</td><td>0.75</td></tr><tr><td>Moon sprint</td><td>2.125</td><td>2.125</td><td>1.25</td><td>1.25</td></tr></tbody></table></div></div></section><section id="acceleration-px-per-step²"><h2>Acceleration (px per step²)</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Value</th><th>Out of water / Gravity Suit</th><th>Hydro Boost</th><th>Water</th><th>Lava / acid</th></tr></thead><tbody><tr><td>Default</td><td>0.1875</td><td>0.09375</td><td>0.015625</td><td>0.015625</td></tr><tr><td>Sprint</td><td>0.0625</td><td>0.03125</td><td>0.005215</td><td>0.005215</td></tr></tbody></table></div></div></section><section id="friction"><h2>Friction</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Value</th><th>Out of water / Gravity Suit</th><th>Hydro Boost</th><th>Water</th><th>Lava / acid</th></tr></thead><tbody><tr><td>Default</td><td>0.5</td><td>0.25</td><td>0.0625</td><td>0.25</td></tr><tr><td>Slide</td><td>0.25</td><td>0.125</td><td>0.0625</td><td>0.0625</td></tr><tr><td>Crouch</td><td>1</td><td>0.5</td><td>0.125</td><td>0.5</td></tr><tr><td>Speed cap</td><td>0.125</td><td>0.125</td><td>0.125</td><td>0.125</td></tr></tbody></table></div></div></section><section id="speed-booster"><h2>Speed Booster</h2><div class="prose"><p>The boost starts at three quarters of the way from sprint speed to Speed Boost speed: <strong>8.5 px/step</strong> out of water. Crouch while boosting to store a Shine Spark.</p></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>player_movement.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="next" href="shine-spark.html"><small>Next &rarr;</small>Shine Spark</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

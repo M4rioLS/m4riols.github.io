@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An eye in a wall that guards a door and fires an eye beam.">
+    <title>Gadora - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html" aria-current="page">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../enemies.html">Enemies</a></li><li aria-current="page">Gadora</li></ol><h1>Gadora</h1><div class="title-chips"><span class="chip">Mini-boss</span><span class="chip">Mini-bosses & bosses</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Gadora"><span>Gadora</span></div><div><p class="lead">An eye in a wall that guards a door and fires an eye beam.</p><div class="stats"><div class="stat"><span class="stat-label">Health</span><span class="stat-value">250</span></div><div class="stat"><span class="stat-label">Contact damage</span><span class="stat-value">20</span></div><div class="stat"><span class="stat-label">Size</span><span class="stat-value">22 &times; 64 px</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#drops">Drops</a><a class="chip" href="#weaknesses-resistances">Weaknesses & resistances</a><a class="chip" href="#attacks">Attacks</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>An eye in a wall, solid itself.</li><li>With the player within 150 px in front of it and in clear sight, it waits a second, then opens its eye (vulnerable: only shots that hit within 12 px of the eye hurt it, not the player's body) or, more likely the more often it was hit or opened its eye, charges and fires an eye beam.</li><li>A hit shuts the eye.</li></ul></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Health</td><td>250</td></tr><tr><td>Contact damage</td><td>20</td></tr><tr><td>Hit box</td><td>22 &times; 64 px</td></tr><tr><td>Death</td><td>Chain of explosions</td></tr><tr><td>Stays dead</td><td>Yes: once killed it doesn't come back</td></tr></tbody></table></div><p class="note">For reference: the player starts with 99 energy and each Energy Tank adds 100. The Varia and Gravity suits each halve damage taken.</p></div></section><section id="drops"><h2>Drops</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Drop</th><th>Weight</th><th>Share</th></tr></thead><tbody><tr><td>Nothing</td><td>32</td><td>24%</td></tr><tr><td>Energy (small)</td><td>0</td><td>0%</td></tr><tr><td>Energy (large)</td><td>2</td><td>1%</td></tr><tr><td>Missile</td><td>30</td><td>22%</td></tr><tr><td>Super Missile</td><td>20</td><td>15%</td></tr><tr><td>Power Bomb</td><td>30</td><td>22%</td></tr></tbody></table></div><p class="note">Shares are the base odds. At low energy an enemy that can drop energy always does; ammo the player is short of is favoured.</p></div></section><section id="weaknesses-resistances"><h2>Weaknesses & resistances</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Weapon</th><th>Effect</th></tr></thead><tbody><tr><td>All beams</td><td>Immune</td></tr><tr><td>Charged beams</td><td>Immune</td></tr><tr><td>Bombs</td><td>Immune</td></tr><tr><td>Power Bombs</td><td>Immune</td></tr><tr><td>Explosion splash</td><td>Immune</td></tr><tr><td>Contact attacks (all)</td><td>Immune</td></tr><tr><td>Everything else</td><td>Normal damage</td></tr></tbody></table></div></div></section><section id="attacks"><h2>Attacks</h2><div class="prose"><ul><li><a href="../projectiles/gadora-eye-beam.html">Gadora eye beam</a></li></ul></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>gadora.gd</code>, <code>gadora.tscn</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="mini-kraid.html"><small>&larr; Previous</small>Mini Kraid</a><a class="next" href="spore-spawn.html"><small>Next &rarr;</small>Spore Spawn</a></nav><p class="back"><a href="../enemies.html">&larr; All enemies</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

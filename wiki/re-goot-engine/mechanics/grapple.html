@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Swing from grapple blocks and hooks, or zip to zip points.">
+    <title>Grapple swinging - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Grapple swinging</li></ol><h1>Grapple swinging</h1><div class="title-chips"><span class="chip">Tool</span><span class="chip">Movement</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Grapple swinging"><span>Grapple swinging</span></div><div><p class="lead">Swing from grapple blocks and hooks, or zip to zip points.</p><div class="stats"><div class="stat"><span class="stat-label">Gravity</span><span class="stat-value">0.219</span></div><div class="stat"><span class="stat-label">Damping</span><span class="stat-value">0.99</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#how-it-works">How it works</a><a class="chip" href="#swing-physics">Swing physics</a><a class="chip" href="#point-types">Point types</a><a class="chip" href="#source">Source</a></nav><section id="how-it-works"><h2>How it works</h2><div class="prose"><ul><li>A hook the grapple beam swings from (a grapple point, not solid).</li><li>Its mask is its sprite's bounding box around the origin; it draws frame 0 with frame 1 added on top, pulsing between 0 and 0.375 (1/80 a frame).</li><li>GrapplePointZip is the zip variant.</li><li>A hook the grapple zips the player in to.</li></ul></div></section><section id="swing-physics"><h2>Swing physics</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Value</th><th>Out of water / Gravity Suit</th><th>Hydro Boost</th><th>Water</th><th>Lava / acid</th></tr></thead><tbody><tr><td>Grapple gravity</td><td>0.21875</td><td>0.109375</td><td>0.0546</td><td>0.0615</td></tr><tr><td>Damping (multiplier)</td><td>0.99</td><td>0.9935</td><td>0.997</td><td>0.997</td></tr><tr><td>Swing acceleration</td><td>0.125</td><td>0.0725</td><td>0.0225</td><td>0.0225</td></tr><tr><td>Kick off speed</td><td>2.75</td><td>2.25</td><td>2</td><td>2</td></tr></tbody></table></div></div></section><section id="point-types"><h2>Point types</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Point</th><th>Behaviour</th></tr></thead><tbody><tr><td>Swing</td><td>Swing under it</td></tr><tr><td>Zip</td><td>Pulls the player in; with Power Grip a ledge beside it is gripped</td></tr><tr><td>Grapple Ripper</td><td>A moving point that flies back and forth</td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>player_grapple.gd</code>, <code>grapple_point_swing.gd</code>, <code>grapple_point_zip.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="morph-ball.html"><small>&larr; Previous</small>Morph Ball</a><a class="next" href="liquids.html"><small>Next &rarr;</small>Liquids</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

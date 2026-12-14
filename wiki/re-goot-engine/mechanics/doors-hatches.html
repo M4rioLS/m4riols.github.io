@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coloured hatches open with the matching weapon; doors carry the player between rooms.">
+    <title>Doors & hatches - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Doors & hatches</li></ol><h1>Doors & hatches</h1><div class="title-chips"><span class="chip">World</span><span class="chip">World</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Doors & hatches"><span>Doors & hatches</span></div><div><p class="lead">Coloured hatches open with the matching weapon; doors carry the player between rooms.</p><div class="stats"><div class="stat"><span class="stat-label">Kinds</span><span class="stat-value">5</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#how-it-works">How it works</a><a class="chip" href="#hatch-kinds">Hatch kinds</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="how-it-works"><h2>How it works</h2><div class="prose"><ul><li>DoorHatch and its children: the blue, missile, super missile, power bomb and locked hatches are one node with a kind.</li><li>CLOSED: solid.</li><li>Shots of the right kind wear its hit points down (Entity.open door); at 0 it opens.</li><li>OPENING: not solid; plays the opening frames, then frees itself.</li><li>Opening remembers the hatch (GameState) if it has a hatch id; a remembered hatch turns blue when its room starts.</li><li>A locked hatch opens once its unlock condition holds (and then like a blue one); until then shots bounce off it.</li><li>The logic is a Begin Step (it runs before the entities' Steps).</li><li>Its map icon: the door icon by kind, blue once opened.</li><li>The player touching it asks the room for a transition (GameRoom.door entered; the Game runs it, once per door).</li><li>Hatches look along their facing for the player and stop at a doorway.</li></ul></div></section><section id="hatch-kinds"><h2>Hatch kinds</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Hatch</th><th>Opened by</th></tr></thead><tbody><tr><td>Blue</td><td>Any beam or weapon</td></tr><tr><td>Missile</td><td>Missiles</td></tr><tr><td>Super</td><td>Super Missiles</td></tr><tr><td>Power</td><td>Power Bombs</td></tr><tr><td>Locked</td><td>An event in the room</td></tr></tbody></table></div></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>MASK</code></td><td><code>Rect2(0, -32, 16, 64)</code></td><td></td></tr><tr><td><code>BEGIN_STEP_PRIORITY</code></td><td><code>-100</code></td><td>Begin Step: before the entities (priority 0) and the shots.</td></tr><tr><td><code>hatch_id</code></td><td><code>-1</code></td><td></td></tr><tr><td><code>hatch_id_global</code></td><td><code>-1</code></td><td></td></tr><tr><td><code>MASK</code></td><td><code>Rect2(0, -32, 16, 64)</code></td><td></td></tr><tr><td><code>door_id</code></td><td><code>-1:</code></td><td></td></tr><tr><td><code>next_door_id</code></td><td><code>-1:</code></td><td></td></tr><tr><td><code>spawn_dist</code></td><td><code>34</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>door_hatch.gd</code>, <code>room_door.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="liquids.html"><small>&larr; Previous</small>Liquids</a><a class="next" href="breakables.html"><small>Next &rarr;</small>Breakable blocks</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

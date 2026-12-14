@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elevators between rooms, save, energy, missile and map stations, and the gunship.">
+    <title>Elevators & stations - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html" aria-current="page">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../mechanics.html">Game Mechanics</a></li><li aria-current="page">Elevators & stations</li></ol><h1>Elevators & stations</h1><div class="title-chips"><span class="chip">World</span><span class="chip">World</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Elevators & stations"><span>Elevators & stations</span></div><div><p class="lead">Elevators between rooms, save, energy, missile and map stations, and the gunship.</p><div class="stats"><div class="stat"><span class="stat-label">Stations</span><span class="stat-value">5</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#how-it-works">How it works</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="how-it-works"><h2>How it works</h2><div class="prose"><ul><li>A one-way platform 32 x 16 (origin at its top centre) the player starts by standing still on it, facing sideways, and pressing up (upward) or down (downward) (PlayerGroundStates._stand_on_ride).</li><li>One-room elevators (single room, ElevatorOneRoom) ride between two stops.</li><li>A pad the player saves on by standing still on it (within 12 px of its centre, feet on its top row, grounded, no grapple out, not pushing) for 30 steps facing sideways.</li><li>Facing the screen afterwards (dir 0, as saving leaves the player) it waits 60 steps before it can save again.</li><li>Solid only to NPCs.</li><li>The player is held (State.RECHARGE) 14 px from its side, facing it, for 90 steps; from the 10th step it refills a quarter of what is missing each step (at least 1); on the 11th it shows its message.</li><li>The map station instead marks its area's map as downloaded on its last step and opens the pause menu's map.</li><li>Its lights cycle every 10 steps, every 3 while in use, with an arm frame towards the player.</li><li>The player's ship.</li><li>It bobs 2 px up and down (4 degrees of a sine a step) and carries its solid along.</li><li>Standing on top within 10 px of its middle and holding down (PlayerGroundStates._stand_on_ride) starts a save:</li><li>The player stays held (State.ELEVATOR) while the ship isn't idle (PlayerGroundStates._ride_busy).</li><li>Its lights pulse; the visor glows (added), brighter while saving.</li><li>A Begin Step.</li></ul></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>MASK</code></td><td><code>Rect2(-16, 0, 32, 16)</code></td><td></td></tr><tr><td><code>SPEED</code></td><td><code>3.0</code></td><td></td></tr><tr><td><code>RETURN_DELAY</code></td><td><code>60</code></td><td>Co-op: steps before a car that left comes back empty.</td></tr><tr><td><code>MAX_WAIT</code></td><td><code>300</code></td><td>Co-op: the most steps a ride waits for a busy car; then it arrives on it all the same.</td></tr><tr><td><code>elevator_id</code></td><td><code>-1:</code></td><td></td></tr><tr><td><code>up_next_elevator_id</code></td><td><code>-1:</code></td><td></td></tr><tr><td><code>down_next_elevator_id</code></td><td><code>-1:</code></td><td></td></tr><tr><td><code>MAX_SAVE</code></td><td><code>170</code></td><td></td></tr><tr><td><code>BEGIN_STEPS</code></td><td><code>30</code></td><td></td></tr><tr><td><code>COOLDOWN</code></td><td><code>60</code></td><td></td></tr><tr><td><code>ACTIVE_TIME_MAX</code></td><td><code>90</code></td><td></td></tr><tr><td><code>OFFSET</code></td><td><code>14</code></td><td>The player stands this far from its side.</td></tr><tr><td><code>MOVE_Y_MAX</code></td><td><code>56</code></td><td></td></tr><tr><td><code>MAX_SAVE</code></td><td><code>170</code></td><td></td></tr><tr><td><code>BEGIN_STEP_PRIORITY</code></td><td><code>-100</code></td><td>Begin Step: before the entities (priority 0), as DoorHatch.</td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>elevator.gd</code>, <code>save_station.gd</code>, <code>interact_station.gd</code>, <code>gunship.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="breakables.html"><small>&larr; Previous</small>Breakable blocks</a><a class="next" href="puzzle-pieces.html"><small>Next &rarr;</small>Puzzle pieces</a></nav><p class="back"><a href="../mechanics.html">&larr; All game mechanics</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

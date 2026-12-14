@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The starting shot. Every other beam adds to it.">
+    <title>Power Beam - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html" aria-current="page">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../projectiles.html">Projectiles</a></li><li aria-current="page">Power Beam</li></ol><h1>Power Beam</h1><div class="title-chips"><span class="chip">Beam</span><span class="chip">Beams</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Power Beam"><span>Power Beam</span></div><div><p class="lead">The starting shot. Every other beam adds to it.</p><div class="stats"><div class="stat"><span class="stat-label">Damage</span><span class="stat-value">20</span></div><div class="stat"><span class="stat-label">Fire delay</span><span class="stat-value">8 steps</span></div><div class="stat"><span class="stat-label">Speed</span><span class="stat-value">10 px/step</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#every-beam-combination">Every beam combination</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>Beam and its shot objects.</li><li>Out of liquids (wave beams also in them) it trails sparks; in liquids it bubbles.</li><li>A shot that flies in a straight line (or a wave / spazer curve), stops at solids, breaks blocks along its path and hurts what its damage boxes touch.</li><li>A paused game stops them with their room.</li></ul></div></section><section id="every-beam-combination"><h2>Every beam combination</h2><div class="prose"><p>Beams stack on one shot. Base 20, Ice +10, Wave +30, Spazer +20, Plasma +130. With Plasma, the Ice, Wave and Spazer bonuses are &times;5. The Spazer splits the damage over three shots, and a charged shot does &times;5 (split over three with the Spazer, two with the Wave).</p><div class="table-wrap"><table><thead><tr><th>Beams on</th><th>Shot damage</th><th>Total</th><th>Charged shot</th><th>Charged total</th><th>Fire delay</th></tr></thead><tbody><tr><td>Power Beam</td><td>20</td><td>20</td><td>100</td><td>100</td><td>8 steps (0.13 s)</td></tr><tr><td>Ice</td><td>30</td><td>30</td><td>150</td><td>150</td><td>12 steps (0.20 s)</td></tr><tr><td>Wave</td><td>50</td><td>50</td><td>125 &times; 2</td><td>250</td><td>8 steps (0.13 s)</td></tr><tr><td>Ice + Wave</td><td>60</td><td>60</td><td>150 &times; 2</td><td>300</td><td>12 steps (0.20 s)</td></tr><tr><td>Spazer</td><td>13.3 &times; 3</td><td>40</td><td>66.7 &times; 3</td><td>200</td><td>8 steps (0.13 s)</td></tr><tr><td>Ice + Spazer</td><td>16.7 &times; 3</td><td>50</td><td>83.3 &times; 3</td><td>250</td><td>12 steps (0.20 s)</td></tr><tr><td>Wave + Spazer</td><td>23.3 &times; 3</td><td>70</td><td>116.7 &times; 3</td><td>350</td><td>8 steps (0.13 s)</td></tr><tr><td>Ice + Wave + Spazer</td><td>26.7 &times; 3</td><td>80</td><td>133.3 &times; 3</td><td>400</td><td>12 steps (0.20 s)</td></tr><tr><td>Plasma</td><td>150</td><td>150</td><td>750</td><td>750</td><td>11 steps (0.18 s)</td></tr><tr><td>Ice + Plasma</td><td>200</td><td>200</td><td>1,000</td><td>1,000</td><td>15 steps (0.25 s)</td></tr><tr><td>Wave + Plasma</td><td>300</td><td>300</td><td>750 &times; 2</td><td>1,500</td><td>11 steps (0.18 s)</td></tr><tr><td>Ice + Wave + Plasma</td><td>350</td><td>350</td><td>875 &times; 2</td><td>1,750</td><td>15 steps (0.25 s)</td></tr><tr><td>Spazer + Plasma</td><td>83.3 &times; 3</td><td>250</td><td>416.7 &times; 3</td><td>1,250</td><td>11 steps (0.18 s)</td></tr><tr><td>Ice + Spazer + Plasma</td><td>100 &times; 3</td><td>300</td><td>500 &times; 3</td><td>1,500</td><td>15 steps (0.25 s)</td></tr><tr><td>Wave + Spazer + Plasma</td><td>133.3 &times; 3</td><td>400</td><td>666.7 &times; 3</td><td>2,000</td><td>11 steps (0.18 s)</td></tr><tr><td>Ice + Wave + Spazer + Plasma</td><td>150 &times; 3</td><td>450</td><td>750 &times; 3</td><td>2,250</td><td>15 steps (0.25 s)</td></tr></tbody></table></div></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Damage</td><td>20</td></tr><tr><td>Fire delay</td><td>8 steps (0.13 s)</td></tr><tr><td>Shot speed</td><td>10 px/step (600 px/s)</td></tr><tr><td>Fire mode</td><td>Soft auto-fire</td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>beam.gd</code>, <code>projectile.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="next" href="charge-beam.html"><small>Next &rarr;</small>Charge Beam</a></nav><p class="back"><a href="../projectiles.html">&larr; All projectiles</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

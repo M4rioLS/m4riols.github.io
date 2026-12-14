@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A small Kraid that paces, spits and fires belly spikes.">
+    <title>Mini Kraid - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html" aria-current="page">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../enemies.html">Enemies</a></li><li aria-current="page">Mini Kraid</li></ol><h1>Mini Kraid</h1><div class="title-chips"><span class="chip">Mini-boss</span><span class="chip">Mini-bosses & bosses</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Mini Kraid"><span>Mini Kraid</span></div><div><p class="lead">A small Kraid that paces, spits and fires belly spikes.</p><div class="stats"><div class="stat"><span class="stat-label">Health</span><span class="stat-value">400</span></div><div class="stat"><span class="stat-label">Contact damage</span><span class="stat-value">100</span></div><div class="stat"><span class="stat-label">Size</span><span class="stat-value">28 &times; 60 px</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#drops">Drops</a><a class="chip" href="#weaknesses-resistances">Weaknesses & resistances</a><a class="chip" href="#attacks">Attacks</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>A small Kraid.</li><li>It faces the player and paces: it stands 40 steps, then walks one stride (16 walk frames) one way, the next time the other way.</li><li>Its three belly spikes fire forward on their own timers, and with the player within 128 px for 80 steps it opens its mouth and spits three rocks in an arc.</li><li>Its head, upper and lower body are separate boxes that bob with its walk.</li><li>It can't be frozen, keeps going out of the camera's range, and when killed it explodes for a while and leaves five drops.</li></ul></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Health</td><td>400</td></tr><tr><td>Contact damage</td><td>100</td></tr><tr><td>Hit box</td><td>28 &times; 60 px</td></tr><tr><td>Death</td><td>Chain of explosions</td></tr></tbody></table></div><p class="note">For reference: the player starts with 99 energy and each Energy Tank adds 100. The Varia and Gravity suits each halve damage taken.</p></div></section><section id="drops"><h2>Drops</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Drop</th><th>Weight</th><th>Share</th></tr></thead><tbody><tr><td>Nothing</td><td>32</td><td>24%</td></tr><tr><td>Energy (small)</td><td>0</td><td>0%</td></tr><tr><td>Energy (large)</td><td>10</td><td>7%</td></tr><tr><td>Missile</td><td>30</td><td>22%</td></tr><tr><td>Super Missile</td><td>20</td><td>15%</td></tr><tr><td>Power Bomb</td><td>40</td><td>30%</td></tr></tbody></table></div><p class="note">Shares are the base odds. At low energy an enemy that can drop energy always does; ammo the player is short of is favoured.</p></div></section><section id="weaknesses-resistances"><h2>Weaknesses & resistances</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Weapon</th><th>Effect</th></tr></thead><tbody><tr><td>Missiles</td><td>Normal damage</td></tr><tr><td>Expl_Splash.Missile</td><td>Normal damage</td></tr><tr><td>Super Missiles</td><td>Normal damage</td></tr><tr><td>Expl_Splash.Super_Missile</td><td>Normal damage</td></tr><tr><td>Everything else</td><td>Normal damage</td></tr></tbody></table></div></div></section><section id="attacks"><h2>Attacks</h2><div class="prose"><ul><li><a href="../projectiles/mini-kraid-spike.html">Mini Kraid spike</a></li><li><a href="../projectiles/skree-rocks.html">Mini Kraid spit</a></li></ul></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><p>Named constants and settings from the code. Steps are 1/60 s.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>MOVE_Y_OFFSET</code></td><td><code>[0, 0, 1, 2, 2, 2, 1, 0, 0, 0, 1, 2, 2, 2, 1, 0]</code></td><td></td></tr><tr><td><code>TAIL_SEQ</code></td><td><code>[1, 2, 3, 2]</code></td><td></td></tr><tr><td><code>SPIKE_POS</code></td><td><code>[Vector2(8, 0), Vector2(14, 13), Vector2(8, 24)]</code></td><td></td></tr><tr><td><code>move_speed</code></td><td><code>0.5</code></td><td></td></tr><tr><td><code>spike_fire_max</code></td><td><code>120</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>mini_kraid.gd</code>, <code>mini_kraid.tscn</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="work-robot.html"><small>&larr; Previous</small>Work Robot</a><a class="next" href="gadora.html"><small>Next &rarr;</small>Gadora</a></nav><p class="back"><a href="../enemies.html">&larr; All enemies</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>

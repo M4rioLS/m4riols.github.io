@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hold fire to charge a shot that does five times the damage.">
+    <title>Charge Beam - Re-Goot Engine | M4rioLS Wiki</title>
+    <link rel="icon" href="../../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/main.css">
+    <link rel="stylesheet" href="../../../css/wiki.css">
+</head>
+<body>
+
+    <nav class="site-nav">
+        <div class="nav-inner">
+            <a href="../../../index.html" class="nav-logo">M4rioLS</a>
+            <ul class="nav-links">
+                <li><a href="../../../index.html">Home</a></li>
+                <li><a href="../../../wiki/index.html" aria-current="page">Wiki</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wiki">
+        <details class="wiki-side" open><summary>Wiki navigation</summary><nav aria-label="Wiki"><div class="side-group"><span class="side-title">Wiki</span><ul><li><a href="../../../wiki/index.html">Overview</a></li></ul></div><div class="side-group"><span class="side-title">Re-Goot Engine</span><ul><li><a href="../../../wiki/re-goot-engine/index.html">Overview</a></li><li><a href="../../../wiki/re-goot-engine/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/re-goot-engine/players.html">Players</a></li><li><a href="../../../wiki/re-goot-engine/enemies.html">Enemies</a></li><li><a href="../../../wiki/re-goot-engine/projectiles.html" aria-current="page">Projectiles</a></li><li><a href="../../../wiki/re-goot-engine/features.html">Features</a></li><li><a href="../../../wiki/re-goot-engine/design.html">Design Choices</a></li></ul></div><div class="side-group"><span class="side-title">ZALiA Remastered</span><ul><li><a href="../../../wiki/zalia-remastered/index.html">Overview</a></li><li><a href="../../../wiki/zalia-remastered/mechanics.html">Game Mechanics</a></li><li><a href="../../../wiki/zalia-remastered/players.html">Players</a></li><li><a href="../../../wiki/zalia-remastered/enemies.html">Enemies</a></li><li><a href="../../../wiki/zalia-remastered/projectiles.html">Projectiles</a></li><li><a href="../../../wiki/zalia-remastered/features.html">Features</a></li><li><a href="../../../wiki/zalia-remastered/design.html">Design Choices</a></li></ul></div></nav></details>
+        <main class="wiki-main" id="content">
+<ol class="crumbs" aria-label="Breadcrumb"><li><a href="../../index.html">Wiki</a></li><li><a href="../index.html">Re-Goot Engine</a></li><li><a href="../projectiles.html">Projectiles</a></li><li aria-current="page">Charge Beam</li></ol><h1>Charge Beam</h1><div class="title-chips"><span class="chip">Beam</span><span class="chip">Beams</span></div><div class="detail-head"><div class="ph square" role="img" aria-label="Placeholder image: Charge Beam"><span>Charge Beam</span></div><div><p class="lead">Hold fire to charge a shot that does five times the damage.</p><div class="stats"><div class="stat"><span class="stat-label">Multiplier</span><span class="stat-value">&times;5</span></div><div class="stat"><span class="stat-label">Charge delay</span><span class="stat-value">20 steps</span></div></div></div></div><nav class="jump" aria-label="On this page"><a class="chip" href="#behaviour">Behaviour</a><a class="chip" href="#stats">Stats</a><a class="chip" href="#tuning-numbers">Tuning numbers</a><a class="chip" href="#source">Source</a></nav><section id="behaviour"><h2>Behaviour</h2><div class="prose"><ul><li>The burst at the arm cannon when a charged beam is fired.</li><li>A Beam that doesn't move, rides along with the player, hurts what it covers for its 7 frames (the charge damage, passing through) and then vanishes, with a ripple behind it (dist).</li><li>A spark drawn in toward the arm cannon while a beam charges.</li><li>It flies at its own speed toward the cannon (following it, plus half the cannon's own motion), fading in as it closes, and is gone when it arrives.</li><li>Additive, in the beam's two colours.</li></ul></div></section><section id="stats"><h2>Stats</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Damage multiplier</td><td>&times;5 of the current beam</td></tr><tr><td>Delay after a charged shot</td><td>20 steps (0.33 s)</td></tr><tr><td>Charge flare</td><td>Releases with the shot and deals the charged damage</td></tr><tr><td>Charge Somersault</td><td>A charged spin jump hurts on contact with the charged damage</td></tr></tbody></table></div></div></section><section id="tuning-numbers"><h2>Tuning numbers</h2><div class="prose"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>FRAME_SEQ</code></td><td><code>[0, 0, 1, 1, 2, 3, 4]</code></td><td></td></tr></tbody></table></div></div></section><section id="source"><h2>Source</h2><div class="prose"><p><code>charge_flare.gd</code>, <code>charge_particle.gd</code></p></div></section><nav class="pager" aria-label="Pages"><a class="prev" href="power-beam.html"><small>&larr; Previous</small>Power Beam</a><a class="next" href="ice-beam.html"><small>Next &rarr;</small>Ice Beam</a></nav><p class="back"><a href="../projectiles.html">&larr; All projectiles</a></p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 M4rioLS | Work in Progress.</p>
+    </footer>
+
+    <script>
+        if (window.matchMedia("(max-width: 960px)").matches) {
+            document.querySelector(".wiki-side").open = false;
+        }
+    </script>
+</body>
+</html>
